@@ -1,6 +1,6 @@
 /*
-Theme Name: Munulli
-Theme URI: домашняя-страница-темы
+Theme Name: Smarttoys
+Theme URI: https://icorp
 Description: краткое-описание-темы
 Author: iCORP
 Author https://icorp.uz
@@ -27,7 +27,6 @@ body {
     font-weight: 400;
     line-height: 23px;
 }
-
 .container {
     width: 1331px;
     padding: 0 15px;
@@ -222,13 +221,65 @@ a.lang--active {
     opacity: 0;
     visibility: hidden;
 }
+.header__nav-menu {
+	display: flex;
+}
+.header__nav-centermenu {
+	display: flex;
+}
+.header__nav-item {
+	margin-right: 20px;
+}
+.header__nav-item:last-child {
+	margin-right: 0;
+}
+.lang {
+	color: #7E7E7E;
+	text-align: center;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 20px; /* 111.111% */
+}
+.header__nav-center {
+	position: relative;
+}
+.header__nav-center:after {
+	content: '';
+	width: 2px;
+	height: 35px;
+	background-color: var(--blue-accent-color);
+	display: block;
+	position: absolute;
+	right: -55px;
+	top: -4px;
+	
+}
+.header__nav-centeritem {
+	position: relative;
+}
+.header__nav-centeritem:first-child {
+	margin-right: 71px;
+}
+.header__nav-centeritem:first-child:before{
+	left: -28px;
+	position: absolute;
+	top: 3px;
+}
+.header__nav-centeritem:last-child::before {
+	position: absolute;
+	left: -28px;
+}
+.lang.--active {
+	color: var(--blue-accent-color)
+}
 .header__nav {
-    padding: 25px 0;
+    padding: 18px 0;
     position: relative;
     left: 50%;
     transform: translateX(-50%);
     background-color: #fff;
     z-index: 100;
+    color: #525252;
 }
 .shoppingcart__desktop-wrapper {
     position: absolute;
@@ -538,6 +589,12 @@ a.lang--active {
     background-size: cover !important;
     background-position: center !important;
 }
+.main__slider-item > a {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 30px;
+}
 .main__slider-block > .slick-prev{
     left: 22px;
     height: 50px;
@@ -552,16 +609,14 @@ a.lang--active {
 .main__slider-block > .slick-dotted.slick-slider {
     margin-bottom: 0;
 }
-.main__slider-block > .slick-dots {
-    bottom: 17px;
-}
+
 .main__slider-block > .slick-dots li button:before {
-    color: #fff;
+    color: #D9D9D9;
     opacity: 1;
     font-size: 30px;
 }
 .main__slider-block > .slick-dots li.slick-active button::before {
-    color: var(--red-accent-color);
+    color: var(--blue-accent-color);
     opacity: 1;
 }
 .main__slider-decription {
@@ -598,31 +653,32 @@ a.lang--active {
 .main__slider-check--uz {
     padding: 13px 19px;
 }
-.with-sales {
-    display: flex;
-    justify-content: space-between;
-}
-.with-sales > .main__slider-block {
-    max-width: 72%;
-}
-.main__sales {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+.sales-wrapper {
+	display: flex;
+	justify-content: space-between;
+	row-gap: 25px;
 }
 .sales__title {
     color: #fff;
-    font-size: 20px;
+    font-size: 26px;
     margin-bottom: 10px;
     font-weight: 600;
+    line-height: 32px;
 }
 .sales__description {
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 30px; /* 214.286% */ 
     color: #fff;
+    display: block;
+    
 }
 .sales__element{
-    width: 342px;
-    height: 212px;
-    border-radius: 5px;
+    width: 49%;
+    height: 222px;
+    border-radius: 30px;
+    position: relative;
     background-repeat: no-repeat !important;
     background-size: 100%;
     background-position: center !important;
@@ -630,10 +686,10 @@ a.lang--active {
     transition-timing-function: ease-in-out;
 }
 .sales__element > a {
-    padding: 20px;
-    display: inline-block;
+    display: block;
     height: 100%;
     width: 100%;
+    padding: 26px 29px;
 }
 /* main slider end*/
 
@@ -641,7 +697,7 @@ a.lang--active {
     margin-bottom: 25px;
     font-weight: 600;
     font-size: 28px;
-    color: #676767;
+    color: #4686D0;
     margin-top: 45px;
 }
 /* Categories start*/
@@ -653,10 +709,10 @@ a.lang--active {
 .categories__item {
     color: #fff;
     position: relative;
-    min-height: 130px;
-    width: 633px;
+    min-height: 181px;
+    width: 417px;
     margin-bottom: 20px;
-    border-radius: 5px;
+    border-radius: 30px;
     background-repeat: no-repeat;
     background-size: 100%;
     background-position: center;
@@ -675,13 +731,20 @@ a.lang--active {
     transform: translateY(-50%);
     right: 37px;
 }
-.categories__item-description > span {
+.categories__item-description > .categories__item-label {
     display: block;
+    color: rgba(255, 255, 255, 0.70);
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 28px; /* 200% */
 }
 
 .categories__item-title {
     font-size: 20px;
     font-weight: 600;
+    line-height: 28px;
+    color: #fff;
 }
 /* Categories end*/
 
@@ -807,13 +870,16 @@ a.lang--active {
 }
 .clients__row {
     display: flex;
-    justify-content: space-between;
+	column-gap: 22px;
     align-items: center;
     margin-bottom: 20px;
 }
 .clients__row > img {
-    width: 200px;
-    height: auto;
+    width: 160px;
+    height: 160px;
+    padding: 23px 26px;
+    border-radius: 30px;
+    border: 1px solid #C8C8C8;
 }
 .clients__tablet {
     display: none;
@@ -874,98 +940,59 @@ a.lang--active {
 
 /*Footer start*/
 .footer {
-    color: #fff;
-    background: linear-gradient(180deg, rgba(52,184,128,1) 0%, rgba(0,78,103,1) 100%);
-    padding: 65px 0;
+	padding: 67px 0 22px 0;
+	background-color: #17375E;
 }
-.footer__wrapper {
-    display: flex;
-    justify-content: space-between;
-}
-.footer__description{
-    width: 50%;
+.footer__columns {
+	display: flex;
+	justify-content: space-between;
 }
 .footer__title {
-    font-weight: 600;
-    font-size: 36px;
-    margin-bottom: 30px;
+	color: #FFF;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 20px; /* 111.111% */
+	margin-bottom: 21px;
 }
-.footer__text {
-    font-weight: 300;
-    margin-bottom: 45px;
+.footer__menu-item {
+	color: rgba(255, 255, 255, 0.90);
+	font-size: 15px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 20px; /* 133.333% */
+	margin-bottom: 14px;
 }
-.footer__phone {
-    font-weight: 500;
-    font-size: 23px;
-    margin-bottom: 45px;
+.footer__column {
+	width: 25%;
+	color: #fff;
 }
-.footer__phone > img {
-    margin-right: 10px;
-    display: inline-block;
+.footer__menu-item:last-child {
+	margin-bottom: 0;
 }
-.footer__form {
-    position: relative;
+.footer__bottom {
+	font-size: 14px;
 }
-.footer__form > form {
-    margin-bottom: 45px;
+.footer__social {
+	display: flex;
+	margin-top: 52px;
 }
-.footer__form > form > input{
-    display: block;
-    width: 100%;
-    border-radius: 100px;
-    font-size: 16px;
-    padding: 12px 25px;
-    margin-bottom: 20px;
-    color: #313131;
+.footer__contacts > a{
+	display: block;
+	color: #fff;
+	font-size: 18px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 20px; /* 111.111% */
+	margin-top: 14px;
 }
-.footer__form > form > input::placeholder {
-    font-size: 16px;
-    color: #8B8B8B;
-    font-weight: 300;
+.footer__social > a {
+	margin-right: 15px;
 }
-.footer__form > form > textarea {
-    display: block;
-    resize: none;
-    width: 100%;
-    border-radius: 25px;
-    padding: 12px 25px;
-    color: #313131;
-    margin-bottom: 20px;
-    font-size: 16px;
+.footer__social > a:last-child {
+	margin-right: 0;
 }
-.footer__form > form > textarea::placeholder {
-    font-size: 16px;
-    color: #8B8B8B;
-    font-weight: 300;
-}
-.footer__form > form > button {
-    padding: 15px 63px;
-    border-radius: 100px;
-    background-color: var(--red-accent-color);
-    color: #fff;
-    cursor: pointer;
-}
-.footer__form > p{
-    font-weight: 300;
-}
-
-
-.footer__image {
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    margin-left: 100px;
-}
-.footer__address > a {
-    display: inline-block;
-}
-.footer__address > p > span {
-    font-weight: bold;
-}
-.icorp {
-    position: absolute;
-    bottom: -40px;
+.footer__bottom {
+	margin-top: 22px;
 }
 /*Footer end*/
 
@@ -1562,4 +1589,25 @@ a.lang--active {
 .card__img > img{
     max-height: 100% !important;
     margin: 0 auto;
+}
+
+.morebtn {
+	color: #6D6D6D;
+	text-align: center;
+	font-size: 16px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 28px; /* 175% */
+	padding: 9px 35px;
+	background-color: #fff;
+	border-radius: 100px;
+	position: absolute;
+}
+.categories_more {
+	bottom: 22px;
+	right: 28px;
+}
+.sales_more {
+	bottom: 25px;
+	left: 29px;
 }

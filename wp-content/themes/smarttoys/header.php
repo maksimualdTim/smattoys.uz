@@ -64,6 +64,12 @@ $fav_page = get_posts([
         color: #fff;
         text-align: center;
     }
+    .header__nav-centeritem:first-child:before {
+        content: url('<?=get_template_directory_uri()?>/assets/img/icons/percentage.svg');
+    }
+    .header__nav-centeritem:last-child::before {
+        content: url('<?=get_template_directory_uri()?>/assets/img/icons/megaphone.svg');
+    }
 </style>
 <header class="header">
     <div class="header__top">
@@ -130,7 +136,21 @@ $fav_page = get_posts([
                     </div>
 
                 </div>
+                <div class="header__nav-center">
+                	<ul class="header__nav-centermenu">
+                		<li class="header__nav-centeritem"><a href=""><?=pll__('Товары со скидкой')?></a></li>
+                		<li class="header__nav-centeritem"><a href=""><?=pll__('Акции')?></a></li>
+                	</ul>
+                </div>
                 <div class="header__nav-right">
+                	<ul class="header__nav-menu">
+                		<li class="header__nav-item"><a href="">Новинки</a></li>
+                		<li class="header__nav-item"><a href="">Хиты продаж</a></li>
+                		<li class="header__nav-item"><a href="">О нас</a></li>
+                		<li class="header__nav-item"><a href="">Контакты</a></li>
+                		<li class="header__nav-item lang --active"><a href="">RU</a></li>
+                		<li class="header__nav-item lang"><a href="">UZ</a></li>
+                	</ul>
                 </div>
             </div>
         </div>

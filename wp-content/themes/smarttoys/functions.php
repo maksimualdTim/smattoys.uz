@@ -171,22 +171,22 @@ function smarttoys_custom_post_type()
 {
     // Set the labels. This variable is used in the $args array
     $labels = array(
-        'name'               => __( 'Наши клиенты' ),
-        'singular_name'      => __( 'Клиент' ),
-        'add_new'            => __( 'Добавить клиента' ),
-        'add_new_item'       => __( 'Добавить клиента' ),
-        'edit_item'          => __( 'Редактировать клиента' ),
-        'new_item'           => __( 'Новый клиент' ),
-        'all_items'          => __( 'Все клиенты' ),
-        'view_item'          => __( 'Посмотреть клиента' ),
-        'search_items'       => __( 'Поиск клиента' ),
+        'name'               => __( 'Бренд' ),
+        'singular_name'      => __( 'Бренд' ),
+        'add_new'            => __( 'Добавить бренд' ),
+        'add_new_item'       => __( 'Добавить бренд' ),
+        'edit_item'          => __( 'Редактировать бренд' ),
+        'new_item'           => __( 'Новый бренд' ),
+        'all_items'          => __( 'Все бренды' ),
+        'view_item'          => __( 'Посмотреть бренд' ),
+        'search_items'       => __( 'Поиск бренда' ),
         'featured_image'     => 'Логотип',
         'set_featured_image' => 'Добавить логотип'
     );
 // The arguments for our post type, to be entered as parameter 2 of register_post_type()
     $args = array(
         'labels'            => $labels,
-        'description'       => 'Раздел наши клиенты',
+        'description'       => 'Раздел Бренды',
         'public'            => true,
         'menu_position'     => 5,
         'supports'          => array('thumbnail', 'title'),

@@ -50,7 +50,7 @@ $favoriteItems = favorite_id_array();
 <main class="main">
     <div class="container">
         <!--  Slider start -->
-        <section class="slider <?php if (!empty($sales)) echo 'with-sales';?>">
+        <section class="slider">
             <div class="main__slider-block">
                 <?php
                     foreach ($slides as $slide):
@@ -58,30 +58,9 @@ $favoriteItems = favorite_id_array();
                 ?>
                 <div class="main__slider-item"
                      style="background: url('<?=get_the_post_thumbnail_url($slide)?>');">
-                    <a href="<?=esc_url( get_term_link($slides_terms[0]) )?>"></a>
+                    <a href="<?=get_field('banner_link', $slide)?>"></a>
                 </div>
                 <?php endforeach;?>
-            </div>
-            <div class="main__sales">
-                <?php
-                if (!empty($sales)):
-                    foreach ($sales as $i => $sale):
-                        if ($i >= 2) break;
-                        ?>
-                        <div class="sales__element" style="background-image: url('<?= wp_get_attachment_image_url(get_post_thumbnail_id($sale), 'full');?>');">
-                            <a href="<?php if(get_field('sales_link', $sale->ID)) echo get_field('sales_link', $sale->ID); else echo get_post_permalink($sale->ID);?>">
-                                <div class="sales__title">
-                                    <span><?=$sale->post_title?></span>
-                                </div>
-                                <div class="sales__description">
-                                    <span><?=$sale->post_excerpt?></span>
-                                </div>
-                            </a>
-                        </div>
-                    <?php
-                    endforeach;
-                endif;
-                ?>
             </div>
         </section>
         <!--  Slider end -->
@@ -103,12 +82,12 @@ $favoriteItems = favorite_id_array();
                                  style="background-image: url('<?php if ( $term_thumb_url ) {echo wp_get_attachment_url( $term_thumb_url, 'full' );}?>');">
                                 <a href="<?=esc_url( $term_link )?>">
                                     <span class="categories__item-description">
-                                        <span class="categories__item-label"><?=pll__('Категория')?></span>
+                                        <span class="categories__item-label"><?=pll__('Раздел')?></span>
                                         <span class="categories__item-title">
                                             <?=esc_html( $term->name )?>
                                         </span>
+                                        <span class="morebtn categories_more">Смотреть</span>
                                     </span>
-                                    <img src="<?=get_template_directory_uri()?>/assets/img/icons/arrow-category.svg">
                                 </a>
                             </div>
                         <?php
@@ -226,10 +205,25 @@ $favoriteItems = favorite_id_array();
             </div>
         </section>
         <!--  Offers end -->
-
+        <!--  Sales start -->
+		<section class="sales">
+			<h3 class="title sales__title"><span style="color: #A8A8A8; margin: 10px;">%</span><?=pll__('Акции')?></h3>
+			<div class="sales-wrapper">
+    			<?php foreach ($sales as $sale):?>
+    				<div class="sales__element" style="background-image: url('<?=get_the_post_thumbnail_url($sale)?>');">
+    					<a href="<?=get_field('sales_link', $sale)?>">
+    						<span class="sales__description"><?=pll__('Предложения')?></span>
+    						<span class="sales__title"><?=$sale->post_title?></span>
+    						<span class="morebtn sales_more"><?=pll__('Подробнее')?></span>
+    					</a>
+    				</div>
+    			<?php endforeach;?>
+			</div>
+		</section>
+		<!--  Sales start -->
         <!--  Clients start -->
         <section class="clients">
-            <h3 class="title clients__title"><?=pll__('Наши клиенты')?></h3>
+            <h3 class="title clients__title"><?=pll__('Бренды')?></h3>
             <div class="clients__row">
                 <?php
                 $posts = get_posts([
@@ -241,13 +235,8 @@ $favoriteItems = favorite_id_array();
                 foreach ($posts as $post):
                     $url = get_the_post_thumbnail_url($post->ID);
                     ?>
+                    
                     <img src="<?=$url?>" alt="logo.png">
-                <?php endforeach;?>
-                <?php
-                foreach ($posts as $post):
-                    $url = get_the_post_thumbnail_url($post->ID);
-                    ?>
-                    <img src="<?=$url?>" alt="logo.png" class="clients__tablet">
                 <?php endforeach;?>
             </div>
         </section>
@@ -266,32 +255,6 @@ $favoriteItems = favorite_id_array();
                 $about = $about_result[0];
                 ?>
                 <h3 class="title about__title"><?=$about->post_title?></h3>
-                <div class="about__row">
-                    <div class="about__card">
-                        <div class="about__card-img">
-                            <img src="<?=get_template_directory_uri()?>/assets/img/icons/percentage.svg" alt="">
-                        </div>
-                        <div class="about__card-description">
-                            <span><?=pll__('Скидка до 20% для оптовых клиентов')?></span>
-                        </div>
-                    </div>
-                    <div class="about__card">
-                        <div class="about__card-img">
-                            <img src="<?=get_template_directory_uri()?>/assets/img/icons/diploma.svg" alt="">
-                        </div>
-                        <div class="about__card-description">
-                            <span><?=pll__('Сертифицированная продукция')?></span>
-                        </div>
-                    </div>
-                    <div class="about__card">
-                        <div class="about__card-img">
-                            <img src="<?=get_template_directory_uri()?>/assets/img/icons/truck-side.svg" alt="">
-                        </div>
-                        <div class="about__card-description about__card-description2">
-                            <span><?=pll__('Доставка по всей территории Республике Узбекистан')?></span>
-                        </div>
-                    </div>
-                </div>
                 <div class="about__text">
                     <?=get_post_field('post_content', $about->ID);?>
                 </div>

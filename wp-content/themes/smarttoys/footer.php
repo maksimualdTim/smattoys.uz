@@ -3,85 +3,100 @@
 <footer class="footer">
     <a name="footer" id="footer"></a>
     <div class="container">
-        <div class="footer__wrapper">
-            <div class="footer__description">
-                <h3 class="footer__title"><?=pll__('Контакты')?></h3>
-                <div class="footer__text">
-                    <p>
-                        <?=pll__(get_theme_mod('contacts_text'))?>
-                    </p>
+		<div class="footer__top">
+		<div class="footer__columns">
+			<div class="footer__column">
+				<div class="footer__title" style="margin-bottom: 51px;"><?=pll__('Возникли вопросы?')?></div>
+				<div class="footer__contacts">
+					<a href="tel:+998997943151">+998 (99) 794-31-51</a>
+					<a href="mailto:smarttoys.uz@gmail.com">Почта: smarttoys.uz@gmail.com</a>
+				</div>
+				<div class="footer__social">
+					<a href="">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 0C8.9543 0 0 8.9543 0 20C0 31.0457 8.9543 40 20 40C31.0457 40 40 31.0457 40 20C40 8.9543 31.0457 0 20 0ZM30.3952 12.6513L26.843 29.6094C26.8001 29.8145 26.7062 30.0055 26.5702 30.1649C26.4341 30.3243 26.2602 30.4469 26.0643 30.5215C25.8685 30.5961 25.6571 30.6203 25.4494 30.5919C25.2418 30.5635 25.0447 30.4833 24.8761 30.3588L19.7092 26.5416L16.5789 29.4947C16.5379 29.5333 16.4897 29.5635 16.4369 29.5833C16.3842 29.6031 16.328 29.6122 16.2717 29.61C16.2155 29.6079 16.1602 29.5945 16.1091 29.5708C16.058 29.5471 16.0121 29.5134 15.9742 29.4717L15.907 29.3978L16.4509 24.1341L26.2543 15.177C26.3028 15.1328 26.3329 15.072 26.3388 15.0067C26.3447 14.9413 26.3258 14.8761 26.286 14.824C26.2462 14.7718 26.1882 14.7365 26.1236 14.725C26.059 14.7134 25.9925 14.7265 25.937 14.7616L13.3996 22.6968L8 20.8834C7.85643 20.8351 7.73129 20.7437 7.64177 20.6215C7.55225 20.4993 7.50272 20.3524 7.49998 20.201C7.49724 20.0496 7.54143 19.901 7.62648 19.7757C7.71152 19.6503 7.83327 19.5544 7.975 19.501L29.1016 11.5425C29.2645 11.4812 29.441 11.4648 29.6125 11.495C29.784 11.5252 29.9442 11.6009 30.0764 11.7142C30.2086 11.8275 30.3079 11.9742 30.364 12.1391C30.4201 12.3039 30.4309 12.4808 30.3952 12.6513Z" fill="white"/>
+                        </svg>
+					</a>
+					<a href="">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M20 0C31.0383 0 40 8.96172 40 20C40 31.0383 31.0383 40 20 40C8.96172 40 0 31.0383 0 20C0 8.96172 8.96172 0 20 0ZM20 7.5C16.6052 7.5 16.1795 7.51437 14.8462 7.57523C13.5158 7.63594 12.6071 7.84727 11.812 8.15625C10.99 8.4757 10.2929 8.90312 9.59797 9.59805C8.90305 10.293 8.47563 10.9901 8.15617 11.812C7.84719 12.6071 7.63594 13.5158 7.57516 14.8462C7.51437 16.1795 7.5 16.6052 7.5 20C7.5 23.3948 7.51437 23.8205 7.57516 25.1537C7.63594 26.4842 7.84719 27.3929 8.15617 28.188C8.47563 29.0099 8.90305 29.707 9.59797 30.402C10.2929 31.097 10.99 31.5244 11.812 31.8438C12.6071 32.1527 13.5158 32.3641 14.8462 32.4248C16.1795 32.4856 16.6052 32.5 20 32.5C23.3948 32.5 23.8205 32.4856 25.1537 32.4248C26.4842 32.3641 27.3929 32.1527 28.188 31.8438C29.0099 31.5244 29.707 31.097 30.402 30.402C31.097 29.707 31.5244 29.0099 31.8438 28.188C32.1527 27.3929 32.3641 26.4842 32.4248 25.1537C32.4856 23.8205 32.5 23.3948 32.5 20C32.5 16.6052 32.4856 16.1795 32.4248 14.8462C32.3641 13.5158 32.1527 12.6071 31.8438 11.812C31.5244 10.9901 31.097 10.293 30.402 9.59805C29.707 8.90312 29.0099 8.4757 28.188 8.15625C27.3929 7.84727 26.4842 7.63594 25.1537 7.57523C23.8205 7.51437 23.3948 7.5 20 7.5ZM20 9.75227C23.3377 9.75227 23.733 9.765 25.0511 9.82516C26.2698 9.88078 26.9316 10.0844 27.3721 10.2555C27.9556 10.4823 28.372 10.7532 28.8094 11.1906C29.2469 11.628 29.5177 12.0445 29.7445 12.6279C29.9156 13.0684 30.1193 13.7302 30.1748 14.9489C30.235 16.267 30.2477 16.6623 30.2477 20C30.2477 23.3377 30.235 23.733 30.1748 25.0511C30.1193 26.2698 29.9156 26.9316 29.7445 27.3721C29.5177 27.9556 29.2469 28.372 28.8094 28.8094C28.372 29.2469 27.9556 29.5177 27.3721 29.7445C26.9316 29.9156 26.2698 30.1193 25.0511 30.1748C23.7332 30.235 23.3379 30.2477 20 30.2477C16.6621 30.2477 16.2669 30.235 14.9489 30.1748C13.7302 30.1193 13.0684 29.9156 12.6279 29.7445C12.0444 29.5177 11.628 29.2469 11.1905 28.8094C10.7531 28.372 10.4823 27.9556 10.2555 27.3721C10.0844 26.9316 9.8807 26.2698 9.82508 25.0511C9.76492 23.733 9.75227 23.3377 9.75227 20C9.75227 16.6623 9.76492 16.267 9.82508 14.9489C9.8807 13.7302 10.0844 13.0684 10.2555 12.6279C10.4823 12.0445 10.7531 11.628 11.1905 11.1906C11.628 10.7532 12.0444 10.4823 12.6279 10.2555C13.0684 10.0844 13.7302 9.88078 14.9489 9.82516C16.267 9.765 16.6623 9.75227 20 9.75227ZM20 13.5811C16.4549 13.5811 13.5811 16.4549 13.5811 20C13.5811 23.5451 16.4549 26.4189 20 26.4189C23.5451 26.4189 26.4189 23.5451 26.4189 20C26.4189 16.4549 23.5451 13.5811 20 13.5811ZM20 24.1666C17.6988 24.1666 15.8334 22.3012 15.8334 20C15.8334 17.6988 17.6988 15.8334 20 15.8334C22.3012 15.8334 24.1666 17.6988 24.1666 20C24.1666 22.3012 22.3012 24.1666 20 24.1666ZM28.1726 13.3275C28.1726 14.1559 27.5009 14.8274 26.6725 14.8274C25.8441 14.8274 25.1726 14.1559 25.1726 13.3275C25.1726 12.4991 25.8441 11.8275 26.6725 11.8275C27.5009 11.8275 28.1726 12.4991 28.1726 13.3275Z" fill="white"/>
+                        </svg>
+					</a>
+					<a href="">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <g clip-path="url(#clip0_92_560)">
+                            <path d="M20 40C8.956 40 0 31.044 0 20C0 8.956 8.956 0 20 0C31.044 0 40 8.956 40 20C40 31.044 31.044 40 20 40Z" fill="white"/>
+                            <path d="M25.2 39.9999V24.5079H30.4L31.18 18.4719H25.2V14.6159C25.2 12.8679 25.684 11.6759 28.192 11.6759H31.388V6.27995C30.836 6.20795 28.936 6.04395 26.728 6.04395C22.12 6.04395 18.964 8.85595 18.964 14.0239V18.4759H13.752V24.5119H18.964V39.9999H25.2Z" fill="#17375D"/>
+                          </g>
+                          <defs>
+                            <clipPath id="clip0_92_560">
+                              <rect width="40" height="40" fill="white"/>
+                            </clipPath>
+                          </defs>
+                        </svg>
+					</a>
+				</div>
+			</div>
+			<div class="footer__column">
+				<div class="footer__title"><?=pll__('Способы оплаты')?></div>
+				<div class="payments">
+					<img style="margin-top: 10px;" src="<?=get_template_directory_uri()?>/assets/img/payme.svg" alt="payme" />
+					<img style="width: 100px;margin-top: 26px;" src="<?=get_template_directory_uri()?>/assets/img/uzum.png" alt="uzum" />
+				</div>
+			</div>
+			<div class="footer__column">
+				<div class="footer__title"><?=pll__('Категории')?></div>
+				<ul class="footer__menu">
+					<li class="footer__menu-item"><a href="">Игрушки для детей до 3-х лет</a></li>
+					<li class="footer__menu-item"><a href="">Развивающие игрушки</a></li>
+					<li class="footer__menu-item"><a href="">Радиоуправляемые игрушки</a></li>
+					<li class="footer__menu-item"><a href="">Интерактивные игрушки</a></li>
+					<li class="footer__menu-item"><a href="">Настольные игры</a></li>
+					<li class="footer__menu-item"><a href="">Конструкторы</a></li>
+					<li class="footer__menu-item"><a href="">Машинки</a></li>
+					<li class="footer__menu-item"><a href="">Робототехника</a></li>
+					<li class="footer__menu-item"><a href="">Аксессуары</a></li>
+				</ul>
+			</div>
+			<div class="footer__column">
+				<div class="footer__title"><?=pll__('Навигация')?></div>
+				<ul class="footer__menu">
+					<li class="footer__menu-item"><a href="">Товары со скидкой</a></li>
+					<li class="footer__menu-item"><a href="">Акции</a></li>
+					<li class="footer__menu-item"><a href="">О нас</a></li>
+					<li class="footer__menu-item"><a href="">Новинки</a></li>
+					<li class="footer__menu-item"><a href="">Хиты продаж</a></li>
+				</ul>
+			</div>
+		</div>
+		</div>
+		<div>
+			<img src="<?=get_template_directory_uri()?>/assets/img/logo_train.svg" alt="logo" />
+		</div>
+		<div class="footer__bottom">
+			<div class="footer__columns">
+				<div class="footer__column --bottom">
+					<div class="copyright">
+						© 2023 «SMARTTOYS». <?=pll__('Все права защищены.');?>
+					</div>
+				</div>
+				<div class="footer__column --bottom"></div>
+				<div class="footer__column --bottom">
+					<a href="<?=home_url()?>">www.smarttoys.uz</a>
+				</div>
+				<div class="footer__column --bottom">
+                <div class="footer__icorp">
+                    <?php if(pll_current_language() === 'ru'):?>
+                        <a href="https://icorp.uz/web">⚡ Разработано iCORP</a>
+                    <?php elseif (pll_current_language() === 'uz'):?>
+                        <a href="https://icorp.uz/web">⚡ iCORP tomonidan ishlab chiqilgan</a>
+                    <?php endif;?>
                 </div>
-                <div class="footer__phone">
-                    <img src="<?=get_template_directory_uri();?>/assets/img/icons/phone-call.svg">
-                    <a href="tel:<?=str_replace([' ', '(', ')', '-'], '', get_theme_mod('phone'))?>"><?=get_theme_mod('phone')?></a>
-                </div>
-                <div class="footer__form">
-                    <form action="">
-                        <input type="text" placeholder="<?=pll__('Ваше имя')?>" required>
-                        <input type="text" placeholder="<?=pll__('Номер телефона')?>" class="tel" required>
-                        <textarea name="" id="" cols="30" rows="6"
-                                  placeholder="<?=pll__('Комментарий (не обязательно)')?>"></textarea>
-                        <button type="submit"><?=pll__('Отправить заявку')?></button>
-                    </form>
-                    <p><?=pll__('Отправляя данную форму вы соглашаетесь на обработку персональных данных.')?></p>
-                    <a href="https://icorp.uz" class="icorp">⚡ <?php if(pll_current_language() === 'uz') echo 'iCORP kompaniyasi tomonidan ishlab chiqilgan'; else echo 'Разработано iCORP';?></a>
-                </div>
-            </div>
-            <div class="footer__image">
-                <div class="footer__img">
-                    <img src="<?= get_theme_mod('footer_image')?>" alt="image.png">
-                </div>
-                <div class="footer__address">
-                    <a href="/">
-                        <img src="<?=get_theme_mod('footer_logo')?>" alt="logo.png" width="151" height="36">
-                    </a>
-                    <p><span><?=pll__('Адрес')?>:</span> <?=pll__(get_theme_mod('address'))?></p>
-                </div>
-            </div>
-        </div>
+				</div>
+			</div>
+		</div>
     </div>
 </footer>
 <!--Footer end-->
-<!-- Popup start-->
-<div id="popup1" class="overlay">
-    <div class="popup">
-        <h4><?=pll__('Оформление заказа')?></h4>
-        <p><?=pll__('Укажите ваши контактные данные и наши менеджеры свяжутся с Вами в ближайшее время')?></p>
-        <form action="" class="popup-form" id="lead-form">
-            <input type="text" placeholder="<?=pll__('Ваше имя')?>" required >
-            <input type="text" placeholder="<?=pll__('Номер телефона')?>" class="tel" required >
-            <button><?=pll__('Оформить заказ')?></button>
-        </form>
-        <div class="popup-footer">
-            <div class="popup-policy">
-                <?=pll__('Отправляя данную форму вы соглашаетесь на обработку персональных данных.')?>
-            </div>
-            <div class="popup-ask">
-                <div class="popup-ask-text">
-                    <?=pll__('Возникли вопросы?')?>
-                </div>
-                <div class="popup-ask-phone"><a href="tel:<?=str_replace([' ', '(', ')', '-'], '', get_theme_mod('phone'))?>"><?=get_theme_mod('phone')?></a></div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Popup end-->
-<!-- Popup success start-->
-<div id="popup-success" class="overlay">
-    <div class="popup" style="display: flex; flex-direction: column">
-        <h4><?=pll__('Заявка успешно отправлена!')?></h4>
-        <p><?=pll__('Скоро мы с вами свяжемся, пожалуйста, ожидайте.')?></p>
-        <img src="<?=get_template_directory_uri()?>/assets/img/icons/check-popup.svg" alt="" style="width: 105px;height: 105px;margin: 40px auto 80px auto;">
-        <div class="popup-footer" style="margin-left: auto;">
-            <div class="popup-ask">
-                <div class="popup-ask-text" style="margin-bottom: 10px; text-align: right">
-                    <?=pll__('Возникли вопросы?')?>
-                </div>
-                <div class="popup-ask-phone"><a href="tel:<?=str_replace([' ', '(', ')', '-'], '', get_theme_mod('phone'))?>"><?=get_theme_mod('phone')?></a></div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Popup success end-->
 </body>
 </html>
