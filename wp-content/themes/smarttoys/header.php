@@ -27,6 +27,12 @@ $fav_page = get_posts([
 ])[0];
 ?>
 <style>
+    .has-sub-list--desktop:after{
+        content: url('<?=get_template_directory_uri()?>/assets/img/icons/category_right.svg')
+    }
+    .has-sub-list--desktop:hover:after{
+        content: url('<?=get_template_directory_uri()?>/assets/img/icons/category_right-blue.svg')
+    }
     .has-sub-list:after {
         content: url("<?=get_template_directory_uri()?>/assets/img/icons/caret-down.svg");
         position: absolute;
@@ -99,9 +105,9 @@ $fav_page = get_posts([
                         </a>
                     </div>
                     <div class="header__nav-shoppingcart">
-                        <a href="#" class="header__nav-shoppingcart-btn">
+                        <a href="<?=wc_get_cart_url()?>" class="header__nav-shoppingcart-btn">
                             <img src="<?= get_template_directory_uri();?>/assets/img/icons/cart.svg">
-                            <span><?=pll__('Корзина')?></span>
+                            <span class="header__nav-shoppingcart-text"><?=pll__('Корзина')?></span>
                         </a>
                     </div>					
                 </div>
@@ -113,21 +119,11 @@ $fav_page = get_posts([
             <div class="header__nav-wrapper">
                 <div class="header__nav-left">
                     <div class="header__nav-catalog">
-                        <div class="header__desktop-menu">
-                            <div class="desktop__menu-inner">
-                                <ul class="desktop__menu-list">
-                                    <?php
-                                    if ( $terms && ! is_wp_error( $terms ) ) : // если категории найдены
-                                        foreach ( $terms as $term ) { // перебираем категории
-                                            $term_link = get_term_link( $term ); // получаем URL категории
-                                            $term_thumb_url = get_term_meta( $term->term_id, 'thumbnail_id', true ); // получаем ID изображения миниатюры
-                                            echo '<li class="desktop__menu-item"><a class="desktop__menu-link" href="' . esc_url( $term_link ) . '">' . esc_html( $term->name ) . '</a></li>'; // выводим заголовок и URL категории
-                                        }
-                                    endif;
-                                    ?>
-                                </ul>
-                            </div>
-                        </div>
+                    <?php
+                    if ( $terms && ! is_wp_error( $terms ) ){
+                        renderCategories($terms);
+                    }
+                    ?>
                         <a href="#">
                             <img src="<?= get_template_directory_uri();?>/assets/img/icons/burger.svg" class="bars-catalog">
                             <img src="<?= get_template_directory_uri();?>/assets/img/icons/close-catalog.svg" class="close-catalog close-catalog--hidden">
@@ -209,3 +205,39 @@ $fav_page = get_posts([
     </div>
 </header>
 <!-- Header end-->
+<?php
+function renderCategories(array $terms, bool $isChild = false) {
+    ?>
+    <div class="header__desktop-menu <?php if($isChild) echo '--sublist';?>">
+        <div class="desktop__menu-inner">
+            <ul class="desktop__menu-list">
+                <?php
+                if ( $terms && ! is_wp_error( $terms ) ) :
+                    foreach ( $terms as $term ) {
+                        $term_link = get_term_link( $term );
+                        $term_thumb_url = get_term_meta( $term->term_id, 'thumbnail_id', true );
+                        $children_terms = get_terms([
+                            'parent' => $term->term_id,
+                            'hide_empty' => false,
+                            'taxonomy' => 'product_cat'
+                        ]);
+                        if(!empty($children_terms)) {
+                            ?>
+                            <li class="desktop__menu-item has-sub-list--desktop">
+                            	<span><?=$term->name?></span>
+                            <?php
+                            renderCategories($children_terms, true);
+                            ?>
+                            </li>
+                            <?php
+                        } else {
+                            echo '<li class="desktop__menu-item"><a class="desktop__menu-link" href="' . esc_url( $term_link ) . '">' . esc_html( $term->name ) . '</a></li>';
+                        }
+                    }
+                endif;
+                ?>
+            </ul>
+        </div>
+    </div>
+    <?php
+}

@@ -3,9 +3,9 @@
 add_theme_support( 'woocommerce' );
 
 add_action( 'customize_register', 'smarttoys_customize_register' );
-add_action( 'wp_enqueue_scripts', 'load_munulli_scripts' );
+add_action( 'wp_enqueue_scripts', 'load_smarttoys_scripts' );
 add_action( 'init', 'smarttoys_custom_post_type' );
-function load_munulli_scripts()
+function load_smarttoys_scripts()
 {
     wp_enqueue_style('null', get_template_directory_uri() . '/assets/css/null.min.css');
     wp_enqueue_style('slick', get_template_directory_uri() . '/assets/css/libs/slick.css');

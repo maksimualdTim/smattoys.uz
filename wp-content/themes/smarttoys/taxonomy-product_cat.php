@@ -17,12 +17,6 @@ $args = array(
     ),
 );
 
-$favorite_products = [];
-$favoriteItems = favorite_id_array();
-if (!empty($favoriteItems))
-    $favorite_products = wc_get_products([
-        'include' => $favoriteItems,
-    ]);
 ?>
 
     <main class="main">

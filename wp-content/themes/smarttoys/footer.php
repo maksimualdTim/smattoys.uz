@@ -1,5 +1,7 @@
 <?php wp_footer();?>
+
 <!--Footer start-->
+
 <footer class="footer">
     <a name="footer" id="footer"></a>
     <div class="container">

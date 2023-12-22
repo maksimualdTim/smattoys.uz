@@ -35,6 +35,10 @@ body {
 }
 
 /* Header start*/
+.header {
+	box-shadow: 0px 0px 50px 0px rgba(0, 0, 0, 0.10);
+	margin-bottom: 33px;
+}
 .header__top {
     background-color: var(--blue-accent-color);
     color: #fff;
@@ -168,19 +172,30 @@ a.lang--active {
 }
 
 .header__desktop-menu {
-    background-color: #F5F5F5;
-    border-radius: 5px;
+    background-color: #fff;
+    border-radius: 30px;
     color: #414141;
-    width: 100%;
-    max-height: 400px;
-    overflow: auto;
+    width: 400px;
     position: absolute;
     z-index: 200;
-    top: 60px;
+    top: 85px;
     left: -1px;
     opacity: 0;
     visibility: hidden;
     transition-duration: .3s;
+}
+.header__desktop-menu.--sublist {
+	top: -26px;
+	left: 393px;
+}
+.has-sub-list--desktop {
+	position: relative;
+}
+.has-sub-list--desktop:after {
+	position: absolute;
+	  top: 50%;
+	  transform: translateY(-50%);
+	  right: 0px;
 }
 .desktop__menu-inner {
     padding: 20px;
@@ -195,11 +210,22 @@ a.lang--active {
     visibility: visible;
     opacity: 1;
 }
+.has-sublist {
+	position: relative;
+}
+.has-sublist > .desktop__menu-list{
+	display: block;
+	position: absolute;
+}
 .desktop__menu-item {
     transition-duration: .3s;
+    margin-bottom: 15px;
+}
+.desktop__menu-item:last-child {
+	margin-bottom: 0;
 }
 .desktop__menu-item:hover {
-    color: var(--red-accent-color);
+    color: var(--blue-accent-color);
 }
 .close-catalog {
     opacity: 1;
@@ -223,6 +249,7 @@ a.lang--active {
 }
 .header__nav-menu {
 	display: flex;
+	align-items: center;
 }
 .header__nav-centermenu {
 	display: flex;
@@ -250,7 +277,7 @@ a.lang--active {
 	background-color: var(--blue-accent-color);
 	display: block;
 	position: absolute;
-	right: -55px;
+	right: -62px;
 	top: -4px;
 	
 }
@@ -454,7 +481,6 @@ a.lang--active {
     position: relative;
     border-radius: 100px;
     height: 50px;
-    margin-right: 20px;
     width: 283px;
 }
 .header__nav-catalog > a > img{
@@ -656,6 +682,7 @@ a.lang--active {
 .sales-wrapper {
 	display: flex;
 	justify-content: space-between;
+	flex-wrap: wrap;
 	row-gap: 25px;
 }
 .sales__title {
@@ -747,10 +774,16 @@ a.lang--active {
     color: #fff;
 }
 /* Categories end*/
-
+.desktop__menu-list {
+	font-size: 15px;
+}
 /* Hits start*/
 .hits__title {
     margin-top: 25px;
+}
+.hist__slider > .slick-list > .slick-track,
+.offers__slider > .slick-list > .slick-track {
+	display: flex;
 }
 .hist__slider > .slick-next,
 .hist__slider > .slick-prev,
@@ -768,12 +801,12 @@ a.lang--active {
 .card {
     padding: 17px;
     border: 1px solid #D6D6D6;
-    border-radius: 10px;
+    border-radius: 30px;
     position: relative;
     display: flex !important;
     flex-direction: column;
     justify-content: space-between;
-    height: 480px;
+    height: auto;
 }
 .hits__slider-item,
 .offers__slider-item {
@@ -809,7 +842,7 @@ a.lang--active {
     margin-bottom: 19px;
 }
 .card__price {
-    color: var(--green-accent-color);
+    color: var(--blue-accent-color);
     font-weight: 500;
     padding-top: 19px;
     border-top: 1px solid #E1E1E1;
@@ -828,9 +861,9 @@ a.lang--active {
     display: flex;
 }
 .card__buttons > a{
-    width: 46px;
+    width: 70px;
     height: 46px;
-    border-radius: 10px;
+    border-radius: 100px;
     display: inline-block;
 }
 .card__buttons > a > img {
@@ -845,8 +878,14 @@ a.lang--active {
     margin-right: 11px;
 }
 .card__cartbtn {
-    background-color: var(--green-accent-color);
     position: relative;
+}
+.card__cartbtn:first-child {
+	background-color: var(--blue-accent-color);
+	margin-right: 10px;
+}
+.card__cartbtn:last-child {
+	border: 1px solid var(--blue-accent-color);
 }
 .card__favoritebtn {
     position: absolute;
@@ -870,6 +909,7 @@ a.lang--active {
 }
 .clients__row {
     display: flex;
+    flex-wrap: wrap;
 	column-gap: 22px;
     align-items: center;
     margin-bottom: 20px;
@@ -880,6 +920,7 @@ a.lang--active {
     padding: 23px 26px;
     border-radius: 30px;
     border: 1px solid #C8C8C8;
+    margin-bottom: 15px;
 }
 .clients__tablet {
     display: none;
@@ -1544,7 +1585,8 @@ a.lang--active {
     top: 60px;
     display: none;
     width: 100%;
-    background-color: #F5F5F5;
+    color: #414141;
+    background-color: #fff;
     position: absolute;
 }
 .ajax-search__item {
