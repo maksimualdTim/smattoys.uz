@@ -36,13 +36,12 @@ $fav_page = get_posts([
     .has-sub-list:after {
         content: url("<?=get_template_directory_uri()?>/assets/img/icons/caret-down.svg");
         position: absolute;
-        top: 0;
-        right: 0;
-        transform: rotate(180deg);
+        top: 20px;
+        right: 20px;
         transition-duration: .3s;
     }
     .has-sub-list--opened:after {
-        transform: rotate(0deg);
+        transform: rotate(90deg);
     }
     .header__nav-favorite.selected:after {
         content: '<?=count($favoriteItems)?>';
@@ -76,41 +75,77 @@ $fav_page = get_posts([
     .header__nav-centeritem:last-child::before {
         content: url('<?=get_template_directory_uri()?>/assets/img/icons/megaphone.svg');
     }
+    @media (max-width: 1000px) {
+        .search-form::after {
+        	content: url('<?=get_template_directory_uri()?>/assets/img/icons/search.svg');
+        	position: absolute;
+        	top: 33%;
+        	right: 31px;
+        }
+    }
 </style>
 <header class="header">
     <div class="header__top">
         <div class="container">
             <div class="header__top-wrapper">
-                <div class="header__top-left">
-					<div class="header__top-logo">
-						<a href="<?=home_url();?>">
-							<img src="<?=get_template_directory_uri()?>/assets/img/logo_train_smart.svg" alt="logo" width="277" height="42">
-						</a>
+				<div class="header__top-desktop">
+                    <div class="header__top-left">
+    					<div class="header__top-logo">
+    						<a href="<?=home_url();?>">
+    							<img src="<?=get_template_directory_uri()?>/assets/img/logo_train_smart.svg" alt="logo" width="277" height="42">
+    						</a>
+    					</div>
+                    </div>
+                    <div class="header__top-center">
+                        <div class="header__nav-search-outer">
+                            <?=get_search_form()?>
+                            <ul class="ajax-search">
+                                <li class="ajax-search__item">
+                                    <a href="#" class="ajax-search__link"></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="header__top-right">
+                        <div class="header__nav-favorite <?php if(!empty($favoriteItems)) echo 'selected';?>">
+                            <a href="<?=get_permalink($fav_page)?>">
+                                <img src="<?= get_template_directory_uri();?>/assets/img/icons/heart.svg" alt="">
+                            </a>
+                        </div>
+                        <div class="header__nav-shoppingcart">
+                            <a href="<?=wc_get_cart_url()?>" class="header__nav-shoppingcart-btn">
+                                <img src="<?= get_template_directory_uri();?>/assets/img/icons/cart.svg">
+                                <span class="header__nav-shoppingcart-text"><?=pll__('Корзина')?></span>
+                            </a>
+                        </div>
+                    </div>
+				</div>
+ 				<div class="header__top-mobile">
+					<div class="header__top-left">
+                        <div class="header__memu-burger header__nav-catalog">
+                        	<img src="<?=get_template_directory_uri()?>/assets/img/icons/menu-burger.svg" alt="" />
+                        </div>
+    					<div class="header__top-logo">
+    						<a href="<?=home_url();?>">
+    							<img src="<?=get_template_directory_uri()?>/assets/img/logo_smart.svg" alt="logo" width="277" height="42">
+    							<img src="<?=get_template_directory_uri()?>/assets/img/logo_train.svg" alt="logo" />
+    						</a>
+    					</div>
 					</div>
-                </div>
-                <div class="header__top-center">
-                    <div class="header__nav-search-outer">
-                        <?=get_search_form()?>
-                        <ul class="ajax-search">
-                            <li class="ajax-search__item">
-                                <a href="#" class="ajax-search__link"></a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="header__top-right">
-                    <div class="header__nav-favorite <?php if(!empty($favoriteItems)) echo 'selected';?>">
-                        <a href="<?=get_permalink($fav_page)?>">
-                            <img src="<?= get_template_directory_uri();?>/assets/img/icons/heart.svg" alt="">
-                        </a>
-                    </div>
-                    <div class="header__nav-shoppingcart">
-                        <a href="<?=wc_get_cart_url()?>" class="header__nav-shoppingcart-btn">
-                            <img src="<?= get_template_directory_uri();?>/assets/img/icons/cart.svg">
-                            <span class="header__nav-shoppingcart-text"><?=pll__('Корзина')?></span>
-                        </a>
-                    </div>					
-                </div>
+					<div class="header__top-right">
+                        <div class="header__nav-favorite <?php if(!empty($favoriteItems)) echo 'selected';?>">
+                            <a href="<?=get_permalink($fav_page)?>">
+                                <img src="<?= get_template_directory_uri();?>/assets/img/icons/heart.svg" alt="">
+                            </a>
+                        </div>
+                        <div class="header__nav-shoppingcart">
+                            <a href="<?=wc_get_cart_url()?>" class="header__nav-shoppingcart-btn">
+                                <img src="<?= get_template_directory_uri();?>/assets/img/icons/cart.svg">
+                                <span class="header__nav-shoppingcart-text"><?=pll__('Корзина')?></span>
+                            </a>
+                        </div>
+					</div>
+ 				</div>
             </div>
         </div>
     </div>
@@ -148,60 +183,95 @@ $fav_page = get_posts([
                 		<li class="header__nav-item lang"><a href="">UZ</a></li>
                 	</ul>
                 </div>
+                <div class="header__mobile-search">
+                    <div class="header__nav-search-outer">
+                        <?=get_search_form()?>
+                        <ul class="ajax-search">
+                            <li class="ajax-search__item">
+                                <a href="#" class="ajax-search__link"></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
     <div class="header__mobile-menu">
-        <div class="mobile__menu-inner">
-            <div class="menu__mobile-close">
-                <img src="<?= get_template_directory_uri();?>/assets/img/icons/close.svg" alt="">
-            </div>
-            <div class="menu__mobile-logo">
-                <a href="/">
-                    <img src="<?= get_template_directory_uri();?>/assets/img/logo_white.png" alt="">
-                </a>
+    		<div class="mobile__menu-inner">
+				<div style="display: flex; justify-content: space-between;">
+					<ul style="padding-left: 0; display: flex;">
+						<?php
+						  $translations = pll_the_languages( array( 'raw' => 1 ) );
+						  
+						  foreach ($translations as $lang):
+						?>
+						<li class="lang <?php if(pll_current_language() === $lang['slug']) echo '--active';?>"><a href="<?=$lang['url']?>"><?=$lang['slug']?></a></li>
+						<?php endforeach;?>
+					</ul>
+                    <div class="menu__mobile-close">
+                        <img src="<?= get_template_directory_uri();?>/assets/img/icons/close.svg" alt="">
+                    </div>
+				</div>
+    		</div>
+            <div class="mobile__menu-inner">
+                <div class="menu__mobile-logo">
+                    <a href="/">
+                        <img src="<?=get_template_directory_uri();?>/assets/img/logo_train_smart.svg" alt="">
+                    </a>
+                </div>
             </div>
             <nav class="menu__mobile-nav">
-                <label><?=pll__('Навигация')?></label>
+            	<div class="mobile__menu-inner">
+            		<label class="mobile_label"><?=pll__('Каталог')?></label>
+            	</div>
                 <ul class="menu__mobile-list">
-                    <li class="menu__mobile-item"><a href="<?=get_home_url()?>"><?=pll__('Главная страница')?></a></li>
-                    <li class="menu__mobile-item has-sub-list">
-                        <span><?=pll__('Каталог продукции')?></span>
-                        <ul class="menu__mobile-sublist">
-                            <?php
-                            if ( $terms && ! is_wp_error( $terms ) ) : // если категории найдены
-                                foreach ( $terms as $term ) { // перебираем категории
-                                    $term_link = get_term_link( $term ); // получаем URL категории
-                                    $term_thumb_url = get_term_meta( $term->term_id, 'thumbnail_id', true ); // получаем ID изображения миниатюры
-
-                                    echo '<li class="menu__mobile-subitem"><a href="' . esc_url( $term_link ) . '">' . esc_html( $term->name ) . '</a></li>'; // выводим заголовок и URL категории
-                                }
-                            else :
-                                echo '<li class="menu__mobile-subitem"><a href="#">'.pll__('Категорий не найдено.').'</a></li>';
-                            endif;
-                            ?>
-                        </ul>
-                    </li>
-                    <li class="menu__mobile-item"><a href="<?php if(!is_home()) echo get_home_url();?>#hits"><?=pll__('Хиты продаж')?></a></li>
-                    <li class="menu__mobile-item"><a href="<?php if(!is_home()) echo get_home_url();?>#offers"><?=pll__('Лучшие предложения')?></a></li>
-                    <li class="menu__mobile-item"><a href="<?php if(!is_home()) echo get_home_url();?>#about"><?=pll__('О Компании')?></a></li>
-                    <li class="menu__mobile-item"><a href="#footer"><?=pll__('Контакты')?></a></li>
-                    <li class="menu__mobile-item has-sub-list">
-                        <span><?=pll__('Язык')?></span>
-                        <ul class="menu__mobile-sublist">
-                            <?php
-                            foreach ($translations as $lang => $translation):
-                                ?>
-                                <li class="menu__mobile-subitem"><a href="<?= $translation['url']?>" class="<?php if ($translation['current_lang']) echo 'lang--active';?> lang"><?=$lang?></a></li>
-                            <?php
-                            endforeach;
-                            ?>
-                        </ul>
-                    </li>
+                	<?php
+                	   $categories = get_terms([
+                	       'taxonomy' => 'product_cat'
+                	   ]);
+                	   foreach ($categories as $category):
+                	       $children_categories = get_terms([
+                	           'parent' => $category->term_id,
+                	           'taxonomy' => 'product_cat',
+                	           'hide_empty' => false
+                	       ]);
+                	?>
+                        <li class="menu__mobile-item <?php if(!empty($children_categories)) echo 'has-sub-list';?>">
+                        	<?php if(empty($children_categories)):?>
+                    			<a class="menu__mobile-item-link" href="<?=get_term_link($category, 'product_cat')?>"><?=$category->name?></a>
+                			<?php else:?>
+                				<span class="menu__mobile-item-link"><?=$category->name?></span>
+                    			<ul class="menu__mobile-sublist">                    			
+                				<?php foreach ($children_categories as $children_category):?>
+                    				<li class="menu__mobile-subitem">
+                    					<a class="menu__mobile-item-link" href="<?=get_term_link($children_category, 'product_cat')?>"><?=$children_category->name?></a>
+                    				</li>
+                				<?php endforeach;?>
+                				</ul>
+            				<?php endif;?>
+                        </li>
+                	<?php endforeach;?>
                 </ul>
             </nav>
-            <div class="menu__mobile-contacts"></div>
-        </div>
+            <nav class="navigation">
+            	<div class="mobile__menu-inner">
+            		<label class="mobile_label"><?=pll__('Навигация')?></label>
+            		<ul class="menu__mobile-list">
+            			<li class="nav-item">
+            				<a class="nav-link" href="#"><?=pll__('Новинки');?></a>
+            			</li>
+            			<li class="nav-item">
+            				<a class="nav-link" href="#"><?=pll__('Хиты продаж');?></a>
+            			</li>
+            			<li class="nav-item">
+            				<a class="nav-link" href="#"><?=pll__('О нас');?></a>
+            			</li>
+            			<li class="nav-item">
+            				<a class="nav-link" href="#"><?=pll__('Контакты');?></a>
+            			</li>
+            		</ul>
+            	</div>
+            </nav>
     </div>
 </header>
 <!-- Header end-->

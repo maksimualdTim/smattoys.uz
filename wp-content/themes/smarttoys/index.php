@@ -47,7 +47,7 @@ $slides = get_posts([
     <div class="container">
         <!--  Slider start -->
         <section class="slider">
-            <div class="main__slider-block">
+            <div class="main__slider-block --desktop">
                 <?php
                     foreach ($slides as $slide):
                     $slides_terms = wp_get_post_terms($slide, 'product_cat');
@@ -58,6 +58,17 @@ $slides = get_posts([
                 </div>
                 <?php endforeach;?>
             </div>
+            <div class="main__slider-block --mobile">
+                <?php
+                    foreach ($slides as $slide):
+                    $slides_terms = wp_get_post_terms($slide, 'product_cat');
+                ?>
+                <div class="main__slider-item --mobile"
+                     style="background: url('<?=get_field('banner_mobile', $slide)?>');">
+                    <a href="<?=get_field('banner_link', $slide)?>"></a>
+                </div>
+                <?php endforeach;?>
+            </div>            
         </section>
         <!--  Slider end -->
 

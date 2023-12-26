@@ -4,19 +4,20 @@ $(document).ready(function () {
     const navOffset = $('#nav').offset().top
 
     $(window).scroll(function () {
-        const scrolled = $(this).scrollTop()
-        if (scrolled > navOffset) {
-            $('header').addClass('nav-fixed')
-            if (window.innerWidth > 707)
-                $('main').css('padding-top', '94px')
-            else
-                $('main').css('padding-top', '153px')
-
-        } else if (scrolled < navOffset) {
-            $('header').removeClass('nav-fixed')
-            $('main').css('padding-top', '0')
-
-        }
+		if(window.innerWidth > 1000) {
+	        const scrolled = $(this).scrollTop()
+	        if (scrolled > navOffset) {
+	            $('header').addClass('nav-fixed')
+	            if (window.innerWidth > 707)
+	                $('main').css('padding-top', '94px')
+	            else
+	                $('main').css('padding-top', '153px')
+	
+	        } else if (scrolled < navOffset) {
+	            $('header').removeClass('nav-fixed')
+	            $('main').css('padding-top', '0')
+	        }		
+		}
     })
 
 
@@ -35,7 +36,7 @@ $(document).ready(function () {
         e.stopPropagation()
         e.preventDefault()
         $('.shoppingcart__desktop-wrapper--opened').removeClass('shoppingcart__desktop-wrapper--opened')
-        if (window.innerWidth <= 707) {
+        if (window.innerWidth <= 1000) {
             $('.header__mobile-menu').addClass('header__mobile-menu--opened')
             $('body').css('overflow', 'hidden')
         } else {
@@ -58,12 +59,6 @@ $(document).ready(function () {
 			$(e.currentTarget).find('.header__desktop-menu').removeClass('header__desktop-menu--opened')
 		}
 	})
-    $('.header__nav-shoppingcart-btn').click(function (e) {
-        e.stopPropagation()
-        e.preventDefault()
-        $('.header__desktop-menu--opened').click()
-        $('.shoppingcart__desktop-wrapper').toggleClass('shoppingcart__desktop-wrapper--opened')
-    })
     $('.shoppingcart__sum-btn').click(function (e) {
         e.stopPropagation()
         e.preventDefault()
@@ -366,7 +361,6 @@ $(document).ready(function () {
             shoppingcartItems.find((e) => e.id == $(this).parent().parent().data('post_id')).count = val;
         }
         setCookie('shopping_cart', JSON.stringify(shoppingcartItems), {expires: 3600 * 24 * 365 * 1000 + (new Date()).getTime()})
-        shoppingcartRender(shoppingcartItems)
     });
 
 
@@ -418,11 +412,6 @@ $(document).ready(function () {
         })
     }
 
-
-
-    favoriteRender();
-    shoppingcartRender(shoppingcartItems);
-
     //adding to favorite
     $('.favorite-btn, .card__favorite').on('click', function () {
         const post_id = $(this).parent().data('post_id');
@@ -438,7 +427,6 @@ $(document).ready(function () {
             favoriteItems.push(post_id)
         }
         setCookie('favorite_post_ids', favoriteItems.join(','), {expires: 3600 * 24 * 365 * 1000 + (new Date()).getTime()})
-        favoriteRender()
     });
 
     //add to shopping cart
@@ -467,7 +455,6 @@ $(document).ready(function () {
         }
 
         setCookie('shopping_cart', JSON.stringify(shoppingcartItems), {expires: 3600 * 24 * 365 * 1000 + (new Date()).getTime()})
-        shoppingcartRender(shoppingcartItems)
     })
 
     $('.shoppingcart-btn').click(function () {
@@ -489,70 +476,7 @@ $(document).ready(function () {
         }
 
         setCookie('shopping_cart', JSON.stringify(shoppingcartItems), {expires: 3600 * 24 * 365 * 1000 + (new Date()).getTime()})
-        shoppingcartRender(shoppingcartItems)
     })
-
-    function favoriteRender() {
-        if (favoriteItems.length === 0)
-            $('.header__nav-favorite').removeClass('selected')
-        else
-            $('.header__nav-favorite').addClass('selected')
-
-        if ($('#favorite_count').length !== 0)
-            $('#favorite_count').html(`.header__nav-favorite.selected:after{content: '${favoriteItems.length}' !important;}`)
-        else
-            $('head').append(`<style id="favorite_count">.header__nav-favorite.selected:after{content: \'${favoriteItems.length}\' !important;}</style>`)
-    }
-    function shoppingcartRender(shoppingcartItems) {
-        let sum = 0;
-        let count = 0;
-
-        if (shoppingcartItems.length === 0) {
-            $('.header__nav-shoppingcart').removeClass('selected')
-            $('ul.shoppingcart__desktop-list').html(`<li class="shoppingcart__desktop-item" style="margin-bottom: 0"><p style="font-size: 16px;color: black;opacity: 0.4">${translations.no_chose}</p></li>`)
-        } else {
-            $('.header__nav-shoppingcart').addClass('selected')
-            let productsHtml = ''
-            shoppingcartItems.forEach((product) => {
-                productsHtml += `<li class="shoppingcart__desktop-item" data-post_id="${product.id}">
-                                            <div class="shoppingcart__item-preview" style="background-image: url('${product.img}')"></div>
-                                            <div class="shoppingcart__item-info">
-                                                <div class="shoppingcart__item-code">
-                                                    ${translations.code}: ${product.code}
-                                                </div>
-                                                <div class="shoppingcart__item-title">
-                                                    ${truncateString(product[translations.current_lang], 19)}
-                                                </div>
-                                                <div class="shoppingcart__item-info-price shoppingcart__item-price">
-                                                ${Number(product.price).toLocaleString("ru-RU")} ${translations.currency}
-</div>
-                                            </div>
-                                            <div class="shoppingcart__item-price">
-                                                ${Number(product.price).toLocaleString("ru-RU")} ${translations.currency}
-                                            </div>
-                                            <div class="number" data-step="1" data-min="0" data-max="1000000">
-                                                <a href="#" class="number-minus">−</a>
-                                                <input class="number-text" type="text" name="count" value="${product.count}">
-                                                <a href="#" class="number-plus">+</a>
-                                            </div>
-                                        </li>`
-                sum += product.price * product.count;
-                count += product.count;
-            })
-            $('ul.shoppingcart__desktop-list').html(productsHtml)
-        }
-
-        $('.shoppingcart__sum-result').text(`${translations.summary}: ${sum.toLocaleString("ru-RU")} ${translations.currency}`)
-        if ($('#shoppinhcart_count').length !== 0)
-            $('#shoppinhcart_count').html(`.header__nav-shoppingcart.selected:after{content: '${count}' !important;}`)
-        else
-            $('head').append(`<style id="shoppinhcart_count">.header__nav-shoppingcart.selected:after{content: \'${shoppingcartItems.length}\' !important;}</style>`)
-
-        $('.number-text').click((e) => {
-            e.stopPropagation();
-        })
-    }
-
 
     //close menus on document click
     $(document).click(() => {
@@ -637,7 +561,6 @@ $(document).ready(function () {
             $(e.currentTarget).find('input').first().val('')
             deleteCookie('shopping_cart')
             shoppingcartItems = [];
-            shoppingcartRender(shoppingcartItems)
         }).fail((err) => {
         })
     })

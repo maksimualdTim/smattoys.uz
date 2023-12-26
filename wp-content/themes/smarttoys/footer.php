@@ -73,7 +73,7 @@
 		</div>
 		</div>
 		<div>
-			<img src="<?=get_template_directory_uri()?>/assets/img/logo_train.svg" alt="logo" />
+			<a href="<?php echo home_url()?>"><img src="<?=get_template_directory_uri()?>/assets/img/logo_train.svg" alt="logo" /></a>
 		</div>
 		<div class="footer__bottom">
 			<div class="footer__columns">
