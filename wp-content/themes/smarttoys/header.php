@@ -20,11 +20,6 @@ $args = array(
 $terms = get_terms( $args ); // получаем список категорий
 global $product;
 $favoriteItems = favorite_id_array();
-$fav_page = get_posts([
-    'post_status' => 'publish',
-    'post_type' => 'page',
-    'include' => [78]
-])[0];
 ?>
 <style>
     .has-sub-list--desktop:after{
@@ -43,8 +38,8 @@ $fav_page = get_posts([
     .has-sub-list--opened:after {
         transform: rotate(90deg);
     }
-    .header__nav-favorite.selected:after {
-        content: '<?=count($favoriteItems)?>';
+    .header__nav-favorite:after {
+        content: attr(data-count);
         background-color: var(--red-accent-color);
         width: 22px;
         height: 22px;;
@@ -56,8 +51,8 @@ $fav_page = get_posts([
         color: #fff;
         text-align: center;
     }
-    .header__nav-shoppingcart.selected:after {
-        content: '0';
+    .header__nav-shoppingcart:after {
+        content: attr(data-count);
         background-color: var(--red-accent-color);
         width: 22px;
         height: 22px;;
@@ -83,6 +78,10 @@ $fav_page = get_posts([
         	right: 31px;
         }
     }
+    .header__nav-shoppingcart[data-count="0"]::after,
+    .header__nav-favorite[data-count="0"]::after {
+        display:none;
+    }
 </style>
 <header class="header">
     <div class="header__top">
@@ -107,12 +106,12 @@ $fav_page = get_posts([
                         </div>
                     </div>
                     <div class="header__top-right">
-                        <div class="header__nav-favorite <?php if(!empty($favoriteItems)) echo 'selected';?>">
-                            <a href="<?=get_permalink($fav_page)?>">
+                        <div class="header__nav-favorite" data-count="<?=count($favoriteItems)?>">
+                            <a href="<?=get_page_link(68)?>">
                                 <img src="<?= get_template_directory_uri();?>/assets/img/icons/heart.svg" alt="">
                             </a>
                         </div>
-                        <div class="header__nav-shoppingcart">
+                        <div class="header__nav-shoppingcart" data-count="<?=WC()->cart->get_cart_contents_count()?>">
                             <a href="<?=wc_get_cart_url()?>" class="header__nav-shoppingcart-btn">
                                 <img src="<?= get_template_directory_uri();?>/assets/img/icons/cart.svg">
                                 <span class="header__nav-shoppingcart-text"><?=pll__('Корзина')?></span>
@@ -133,12 +132,12 @@ $fav_page = get_posts([
     					</div>
 					</div>
 					<div class="header__top-right">
-                        <div class="header__nav-favorite <?php if(!empty($favoriteItems)) echo 'selected';?>">
-                            <a href="<?=get_permalink($fav_page)?>">
+                        <div class="header__nav-favorite" data-count="<?=count($favoriteItems)?>">
+                            <a href="<?=get_page_link(68)?>">
                                 <img src="<?= get_template_directory_uri();?>/assets/img/icons/heart.svg" alt="">
                             </a>
                         </div>
-                        <div class="header__nav-shoppingcart">
+                        <div class="header__nav-shoppingcart" data-count="<?=WC()->cart->get_cart_contents_count()?>">
                             <a href="<?=wc_get_cart_url()?>" class="header__nav-shoppingcart-btn">
                                 <img src="<?= get_template_directory_uri();?>/assets/img/icons/cart.svg">
                                 <span class="header__nav-shoppingcart-text"><?=pll__('Корзина')?></span>
@@ -282,6 +281,12 @@ function renderCategories(array $terms, bool $isChild = false) {
         <div class="desktop__menu-inner">
             <ul class="desktop__menu-list">
                 <?php
+                if(!$isChild) {
+                    echo '<li style="border-bottom: 1px solid #4686d0;
+  padding: 14px 0;
+  font-weight: 500;
+  color: #4686d0;"class="desktop__menu-item"><a class="desktop__menu-link" href="' . get_page_link(64) . '">Все категории</a></li>';
+                }
                 if ( $terms && ! is_wp_error( $terms ) ) :
                     foreach ( $terms as $term ) {
                         $term_link = get_term_link( $term );

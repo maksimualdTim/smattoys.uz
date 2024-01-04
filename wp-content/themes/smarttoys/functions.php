@@ -26,7 +26,9 @@ function load_smarttoys_scripts()
         'no_chose' => pll__('Вы еще ничего не выбрали'),
         'currency' => pll__('сум'),
         'current_lang' => pll_current_language(),
-        'url' => admin_url('admin-ajax.php')
+        'url' => admin_url('admin-ajax.php'),
+        
+        'security' => wp_create_nonce('security')
     ]);
 }
 
@@ -346,56 +348,62 @@ function mihdan_product_default_price( $post_id, $post ) {
 add_action( 'woocommerce_process_product_meta', 'mihdan_product_default_price', 999, 2 );
 
 
-add_action('wp_ajax_ajax_order', 'ajax_order_callback_wp');
-add_action( 'wp_ajax_nopriv_ajax_order', 'ajax_order_callback_wp' );
+// add to cart api
+add_action('wp_ajax_ajax_add_to_cart', 'add_to_cart');
+add_action( 'wp_ajax_nopriv_add_to_cart', 'add_to_cart' );
 
-function ajax_order_callback_wp() {
-
-    $address = [
-        'first_name' => $_POST['name'],
-        'phone'      => $_POST['phone'],
-    ];
-    if(empty($_POST['name']) || empty('phone'))
-        exit('Empty required fields');
-
-    //[id => count]
-    $products_request = $_POST['products'];
-    foreach ($products_request as $p) {
-        if (empty($p))
-            exit('Empty products');
+function add_to_cart() {
+    if (!isset($_POST['security']) && !wp_verify_nonce($_POST['security'], 'security')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
     }
-    $products = wc_get_products([
-        'include' => array_keys($products_request)
-    ]);
-    $order = wc_create_order();
-    $goods_text = '';
-    $total_cost = 0;
-    foreach ($products as $product) {
-        $product_count = $products_request[$product->get_id()];
-        $order->add_product($product, $product_count);
-        $total_cost += $product->get_price()*$product_count;
-        $goods_text .= PHP_EOL . PHP_EOL . "● Название: " . $product->get_name() . PHP_EOL . "<i>- Количество: " . $product_count . '</i>' . PHP_EOL . '<i>- Цена за единицу: ' . $product->get_price()  . '</i>' . PHP_EOL . "<i>- Итог: " . $product->get_price()*$product_count . '</i>';
-    }
-    $order->set_address( $address, 'billing' );
-    $order->calculate_totals();
 
-    $text = '<b>Номер заказа: ' . get_post_meta($order->get_id(), '_order_number', true) . '</b>' . PHP_EOL . 'ФИО: ' . $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() . PHP_EOL . 'Телефон: ' . $_POST['phone'] . PHP_EOL .
-        PHP_EOL . 'Товары:' . $goods_text . PHP_EOL . PHP_EOL . '<b>Общая стоимость: ' . $total_cost . '</b>';
-    wp_remote_get('https://api.telegram.org/bot6691928539:AAGjA7iYFrQZnysXjBQk0ETFHbJF9tR9UVk/sendMessage?chat_id=-4029956208&parse_mode=html&text=' . $text);
+    $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
+    
+    if ($product_id > 0) {
+        // Add the product to the cart
+        WC()->cart->add_to_cart($product_id);
+        
+        // Return a JSON response
+        wp_send_json_success(['cart_count' => WC()->cart->get_cart_contents_count()]);
+    } else {
+        // Return a JSON response for failure
+        wp_send_json_error();
+    }
+    
+    wp_die();
 }
 
-add_action('wp_ajax_ajax_lead', 'ajax_lead_callback_wp');
-add_action( 'wp_ajax_nopriv_ajax_lead', 'ajax_lead_callback_wp' );
+// add to favorite api
+add_action('wp_ajax_ajax_add_to_favorite', 'add_to_favorite');
+add_action( 'wp_ajax_nopriv_add_to_favorite', 'add_to_favorite' );
 
-function ajax_lead_callback_wp()
-{
-    $name = $_POST['name'];
-    $phone = $_POST['phone'];
-    $comment = $_POST['comment'];
-    $url = $_POST['url'];
+function add_to_favorite() {
+    if ( !isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'security') ) {
+        die('Permission check failed');
+    }
+    
+}
 
-    $text = 'Имя: ' . $name . PHP_EOL . 'Телефон: ' . $phone . PHP_EOL . 'Комментарий: ' . $comment . PHP_EOL . PHP_EOL . "<a href=\"$url\">Ссылка</a>";
-    wp_remote_get('https://api.telegram.org/bot6691928539:AAGjA7iYFrQZnysXjBQk0ETFHbJF9tR9UVk/sendMessage?chat_id=-4029956208&parse_mode=html&text=' . $text);
+// delete from cart api
+add_action('wp_ajax_ajax_delete_from_cart', 'delete_from_cart');
+add_action( 'wp_ajax_nopriv_delete_from_cart', 'delete_from_cart' );
+
+function delete_from_cart() {
+    if ( !isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'security') ) {
+        die('Permission check failed');
+    }    
+}
+
+// delete from favorite api
+add_action('wp_ajax_ajax_delete_from_favorite', 'delete_from_favorite');
+add_action( 'wp_ajax_nopriv_delete_from_favorite', 'delete_from_favorite' );
+
+function delete_from_favorite() {
+    if ( !isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'security') ) {
+        die('Permission check failed');
+    }
+    
+    
 }
 
 pll_register_string('popular_category', 'Популярные категории');

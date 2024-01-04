@@ -3,14 +3,8 @@
 /* @var array $categories*/
 /* @var string $imgUrl*/
 
-$favoriteItems = favorite_id_array();
 ?>
-<div class="hits__slider-item card"
-	data-product_title_ru="<?php if(pll_current_language() === 'ru') echo $product->get_name(); else echo $post->post_title;?>"
-	data-product_title_uz="<?php if(pll_current_language() === 'uz') echo $product->get_name(); else echo $post->post_title;?>"
-	data-product_price="<?=$product->get_price()?>"
-	data-product_code="<?=$product->get_sku()?>"
-	data-post_id="<?=$product->get_id()?>" data-post_img="<?=$imgUrl?>">
+<div class="hits__slider-item card">
 	<a href="<?=$product->get_permalink()?>">
 		<div class="card__img">
 			<img src="<?=$imgUrl?>" alt="">
@@ -26,7 +20,7 @@ $favoriteItems = favorite_id_array();
                                  		<span><?=$category->name?></span><br>
                                  		<?php
 
-if ($n === 1) {
+                                    if ($n === 1) {
                                         echo '...';
                                         break;
                                     }
@@ -35,9 +29,9 @@ if ($n === 1) {
                                 </div>
 	</a>
 	<div class="card__buttons">
-		<a href="#" class="card__cartbtn"> <img
+		<a href="#" class="card__cartbtn" data-id="<?=$product->get_id()?>"> <img
 			src="<?=get_template_directory_uri()?>/assets/img/icons/cart.svg"> <img
-			src="<?=get_template_directory_uri()?>/assets/img/icons/check-circle.svg"
+			src="<?=get_template_directory_uri()?>/assets/img/icons/check.svg"
 			class="shoppingcart_check" style="display: none">
 		</a> <a href="#" class="card__cartbtn"> <img
 			src="<?=get_template_directory_uri()?>/assets/img/icons/heart_blue.svg"

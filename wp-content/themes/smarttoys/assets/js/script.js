@@ -316,12 +316,6 @@ $(document).ready(function () {
         nextArrow: null
     })
 
-    const favoriteCookie = getCookie('favorite_post_ids');
-    let favoriteItems = favoriteCookie ? favoriteCookie.split(',').map((e) => Number(e)) : []
-
-    const shoppingcartCookie = getCookie('shopping_cart');
-    let shoppingcartItems = shoppingcartCookie ? JSON.parse(shoppingcartCookie) : []
-
     //count boxes logic
     $('body').on('click', '.number-minus, .number-plus', function (e) {
         e.preventDefault()
@@ -374,70 +368,22 @@ $(document).ready(function () {
         return s.length > w ? s.slice(0, w).trim() + "..." : s;
     }
 
-    function getCookie(name) {
-        let matches = document.cookie.match(new RegExp(
-            "(?:^|; )" + name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, '\\$1') + "=([^;]*)"
-        ));
-        return matches ? decodeURIComponent(matches[1]) : undefined;
-    }
-
-    function setCookie(name, value, options = {}) {
-
-        options = {
-            path: '/',
-            // при необходимости добавьте другие значения по умолчанию
-            ...options
-        };
-
-        if (options.expires instanceof Date) {
-            options.expires = options.expires.toUTCString();
-        }
-
-        let updatedCookie = encodeURIComponent(name) + "=" + encodeURIComponent(value);
-
-        for (let optionKey in options) {
-            updatedCookie += "; " + optionKey;
-            let optionValue = options[optionKey];
-            if (optionValue !== true) {
-                updatedCookie += "=" + optionValue;
-            }
-        }
-
-        document.cookie = updatedCookie;
-    }
-
-    function deleteCookie(name) {
-        setCookie(name, "", {
-            'max-age': -1
-        })
-    }
-
     //adding to favorite
     $('.favorite-btn, .card__favorite').on('click', function () {
         const post_id = $(this).parent().data('post_id');
         if ($(this).hasClass('in-favorite')) {
             $(this).removeClass('in-favorite')
-                .find('span').text('В избранное')
             $(`.card[data-post_id="${post_id}"] > .favorite-btn, .card[data-post_id="${post_id}"] > .card__favorite`).removeClass('in-favorite')
-            favoriteItems = favoriteItems.filter((e) => e != post_id)
         } else {
             $(this).addClass('in-favorite')
-                .find('span').text('В избранном')
             $(`.card[data-post_id="${post_id}"] > .favorite-btn, .card[data-post_id="${post_id}"] > .card__favorite`).addClass('in-favorite')
-            favoriteItems.push(post_id)
         }
-        setCookie('favorite_post_ids', favoriteItems.join(','), {expires: 3600 * 24 * 365 * 1000 + (new Date()).getTime()})
+        
     });
 
     //add to shopping cart
     $('.card__cartbtn').on('click', function (e) {
         e.preventDefault()
-        const post_id = $(this).parent().parent().data('post_id');
-        const post_title_ru = $(this).parent().parent().data('product_title_ru');
-        const post_title_uz = $(this).parent().parent().data('product_title_uz');
-        const post_code = $(this).parent().parent().data('product_code');
-        const post_price = $(this).parent().parent().data('product_price');
-        const post_img = $(this).parent().parent().data('post_img');
         $(this).find('img').first().fadeOut(300, function () {
             $(this).next().fadeIn(200, function () {
                 setTimeout(() => {
@@ -447,17 +393,12 @@ $(document).ready(function () {
                 }, 1000)
             })
         })
-        const element = shoppingcartItems.find(({id}) => id === post_id)
-        if (element) {
-            element.count++;
-        } else {
-            shoppingcartItems.push({id: post_id, count: 1, price: post_price, code: post_code, ru: post_title_ru, img: post_img, uz: post_title_uz})
-        }
-
-        setCookie('shopping_cart', JSON.stringify(shoppingcartItems), {expires: 3600 * 24 * 365 * 1000 + (new Date()).getTime()})
+        
+        const productId = $(e.currentTarget).data('id');
+        addToCartRequest(productId)
     })
 
-    $('.shoppingcart-btn').click(function () {
+    $('.shoppingcart-btn').click(function (e) {
         $('.shoppingcart-btn-wrapper').css('opacity', 0).css('visibility', 'hidden')
         $('.shoppingcart-btn > img').css('opacity', 1).css('visibility', 'visible')
 
@@ -465,18 +406,29 @@ $(document).ready(function () {
             $('.shoppingcart-btn-wrapper').css('opacity', 1).css('visibility', 'visible')
             $('.shoppingcart-btn > img').css('opacity', 0).css('visibility', 'hidden')
         }, 1500)
-
-        const element = shoppingcartItems.find(({id}) => id === product.id)
-        const count = Number($('.product__buttons > .number > .number-text').val())
-
-        if (element) {
-            element.count += count;
-        } else {
-            shoppingcartItems.push({id: product.id, count: count, price: product.price, code: product.code, ru: product.title_ru, uz: product.title_uz, img: product.img})
-        }
-
-        setCookie('shopping_cart', JSON.stringify(shoppingcartItems), {expires: 3600 * 24 * 365 * 1000 + (new Date()).getTime()})
+        const productId = $(e.currentTarget).data('id');
+        addToCartRequest(productId)
     })
+
+	function addToCartRequest(productId) {
+        $.ajax({
+            type: 'POST',
+            dataType: 'json',
+            url: translations.url,
+            data: {
+                action: 'add_to_cart',
+                product_id: parseInt(productId),
+                security: translations.security
+            },
+            success: function(response) {
+                if (response.success) {
+                    $('.header__nav-shoppingcart').attr('data-count', response.data.cart_count);
+                } else {
+                    alert('Failed to add product to cart');
+                }
+            },
+        });
+	}
 
     //close menus on document click
     $(document).click(() => {
@@ -529,60 +481,7 @@ $(document).ready(function () {
         };
     });
 
-    //success popup
-    // $('.popup-form > button').click(function (e) {
-    //     e.preventDefault()
-    //     $('#popup-success').addClass('overlay--opened')
-    //     $('#popup1').removeClass('overlay--opened')
-    // })
     $('.tel').inputmask("+\\9\\98-99-999-99-99")
-
-
-    $('#lead-form').submit(function (e) {
-        e.preventDefault()
-
-        const name = $(e.currentTarget).find('input').first().val()
-        const phone = $(e.currentTarget).find('input').last().val()
-        const shoppingcartCookie = getCookie('shopping_cart');
-        let shoppingcartItems = shoppingcartCookie ? JSON.parse(shoppingcartCookie) : []
-        const products = {};
-        shoppingcartItems.forEach((e) => {
-            products[e.id] = e.count;
-        })
-        $('#popup-success').addClass('overlay--opened')
-        $('#popup1').removeClass('overlay--opened')
-
-        $.post(`${translations.url}?action=ajax_order`, {
-            phone: phone,
-            name: name,
-            products: products
-        }).done((response) => {
-            $(e.currentTarget).find('input').last().val('')
-            $(e.currentTarget).find('input').first().val('')
-            deleteCookie('shopping_cart')
-            shoppingcartItems = [];
-        }).fail((err) => {
-        })
-    })
-
-    $('.footer__form > form').submit(function (e) {
-        e.preventDefault()
-        const name = $(e.currentTarget).find('input').first().val()
-        const phone = $(e.currentTarget).find('input').last().val()
-        const text = $(e.currentTarget).find('textarea').val()
-
-        $.post(`${translations.url}?action=ajax_lead`, {
-            phone: phone,
-            name: name,
-            comment: text,
-            url: window.location.href
-        })
-        $('#popup-success').addClass('overlay--opened')
-        $('body').toggleClass('scoll-off is-compensate-for-scrollbar');
-        $(e.currentTarget).find('input').first().val('')
-        $(e.currentTarget).find('input').last().val('')
-        $(e.currentTarget).find('textarea').val('')
-    })
 
     const anchors = document.querySelectorAll('a[href~="#about"], a[href~="#offers"], a[href~="#hits"], a[href~="#footer"]')
 
