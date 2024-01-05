@@ -116,12 +116,6 @@ $slides = get_posts([
                         $categories = get_the_terms( $product->id, 'product_cat' );
                         $imgUrl = wp_get_attachment_url($product->get_image_id());
                         if (!$imgUrl) $imgUrl = wc_placeholder_img_src();
-                        $post = get_posts([
-                            'includes' => [$product->id],
-                            'lang' => pll_current_language() === 'uz' ? 'ru' : 'uz',
-                            'post_type' => 'product'
-                        ])[0];
-                        
                         require 'templates/card.php';
                         ?>
 							

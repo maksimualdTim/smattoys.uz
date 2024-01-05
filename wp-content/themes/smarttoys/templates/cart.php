@@ -10,6 +10,9 @@ get_header();
         <h3 class="category__title">
             <span><?=pll__('Корзина с товарами')?></span>
         </h3>
+        <?php
+            if (WC()->cart->is_empty()):
+        ?>
         <div class="empty_cart">
         	<div class="empty_cart__image">
         		<img src="<?=get_template_directory_uri()?>/assets/img/empty_cart.png" alt="empty cart" />
@@ -19,6 +22,32 @@ get_header();
         		<a href="">Перейти к покупкам</a>
         	</div>
         </div>
+        <?php else: ?>
+        <div class="cart">
+        	<div class="cart_items">
+        		<?php
+        		  $cart_items = WC()->cart->get_cart();
+
+                    foreach ($cart_items as $cart_item):
+                    $product = wc_get_product($cart_item['product_id']);
+        		?>
+            		<div class="cart_item">
+            			<div class="cart_img" style="background-image: url('<?=wp_get_attachment_url($product->get_image_id())?>');">
+            			</div>
+            			<div class="cart_info">
+            				<div class="product__name"><?=$product->get_name()?></div>
+            				<div class="product__instock">
+            					В наличии
+            				</div>
+            			</div>
+            			<div class="cart_count"></div>
+            			<div class="cart_price"><?=number_format($product->get_price(), 0, '', '.')?><span><?=pll__('сум')?></span></div>
+            		</div>
+        		<?php endforeach;?>
+        	</div>
+        	<div class="cart_payments"></div>
+        </div>
+        <?php endif;?>
 	</div>
 </main>
 <style>
