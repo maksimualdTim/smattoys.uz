@@ -350,13 +350,34 @@ $(document).ready(function () {
         $input.val(val);
 
         if (val === min) {
-            shoppingcartItems = shoppingcartItems.filter((e) => e.id != $(this).parent().parent().data('post_id'))
+			const key = $(this).parent().parent().parent().parent().data('key')
+            deleteFromCartRequest(key);
+            $(this).parent().parent().parent().parent().fadeOut();
         } else {
-            shoppingcartItems.find((e) => e.id == $(this).parent().parent().data('post_id')).count = val;
+            setToCardRequest()
         }
-        setCookie('shopping_cart', JSON.stringify(shoppingcartItems), {expires: 3600 * 24 * 365 * 1000 + (new Date()).getTime()})
     });
-
+	// TODO develop this functions
+	function setToCardRequest() {}
+	function deleteFromCartRequest(key) {
+        $.ajax({
+            type: 'POST',
+            dataType: 'json',
+            url: translations.url,
+            data: {
+                action: 'delete_from_cart',
+                cart_item_key: key,
+                security: translations.security,
+            },
+            success: function(response) {
+                if (response.success) {
+                    $('.header__nav-shoppingcart').attr('data-count', response.data.cart_count);
+                } else {
+                    alert('Failed to add product to cart');
+                }
+            },
+        });
+	}
 
     const scrollWidth = window.innerWidth - document.documentElement.clientWidth;
     if (scrollWidth > 1) {
@@ -410,7 +431,7 @@ $(document).ready(function () {
         addToCartRequest(productId)
     })
 
-	function addToCartRequest(productId) {
+	function addToCartRequest(productId, count = 1) {
         $.ajax({
             type: 'POST',
             dataType: 'json',
@@ -418,7 +439,8 @@ $(document).ready(function () {
             data: {
                 action: 'add_to_cart',
                 product_id: parseInt(productId),
-                security: translations.security
+                security: translations.security,
+                count: count
             },
             success: function(response) {
                 if (response.success) {

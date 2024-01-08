@@ -16,6 +16,8 @@
         .search_notfound {
             width: 600px;
             margin: 0 auto;
+            min-height: 70vh;
+            padding-top: 187px;
         }
         .search_notfound__img > svg {
             position: relative;
@@ -25,7 +27,7 @@
         .search_notfound__title {
             color: #4686D0;
             text-align: center;
-            font-size: 40px;
+            font-size: 26px;
             font-style: normal;
             font-weight: 600;
             line-height: 26px; /* 65% */
@@ -33,7 +35,6 @@
         .search_notfound__text {
             color: #414141;
             text-align: center;
-            font-family: Inter;
             font-size: 16px;
             font-style: normal;
             font-weight: 400;
@@ -44,7 +45,6 @@
         .search_notfound__btn {
             color: #4584CC;
             text-align: center;
-            font-family: Inter;
             font-size: 16px;
             font-style: normal;
             font-weight: 500;
@@ -61,6 +61,13 @@
             display: block;
             height: 100%;
             width: 100%;
+        }
+        @media (max-width: 585px) {
+            .search_notfound {
+                width: 100%;
+                min-height: 85vh;
+                padding-top: 179px;
+            }
         }
     </style>
 <?php get_footer()?>

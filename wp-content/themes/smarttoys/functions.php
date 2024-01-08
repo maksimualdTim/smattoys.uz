@@ -9,6 +9,7 @@ function load_smarttoys_scripts()
 {
     wp_enqueue_style('null', get_template_directory_uri() . '/assets/css/null.min.css');
     wp_enqueue_style('slick', get_template_directory_uri() . '/assets/css/libs/slick.css');
+    wp_enqueue_style('checkout', get_template_directory_uri() . '/assets/css/checkout.css');
     wp_enqueue_style('slick-theme', get_template_directory_uri() . '/assets/css/libs/slick-theme.css');
     wp_enqueue_style( 'style', get_stylesheet_uri(), ['null', 'slick', 'slick-theme']);
     wp_enqueue_style('munulli-media', get_template_directory_uri() . '/assets/css/media.css', ['null', 'style']);
@@ -391,7 +392,10 @@ add_action( 'wp_ajax_nopriv_delete_from_cart', 'delete_from_cart' );
 function delete_from_cart() {
     if ( !isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'security') ) {
         die('Permission check failed');
-    }    
+    }
+    
+    WC()->cart->remove_cart_item($_POST['cart_item_key']);
+    wp_send_json_success(['cart_count' => WC()->cart->get_cart_contents_count()]);
 }
 
 // delete from favorite api
