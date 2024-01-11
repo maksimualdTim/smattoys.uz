@@ -29,13 +29,13 @@
                                 </div>
 	</a>
 	<div class="card__buttons">
-		<a href="#" class="card__cartbtn" data-id="<?=$product->get_id()?>"> <img
+		<a href="#" class="card__cartbtn add_to__card" data-id="<?=$product->get_id()?>"> <img
 			src="<?=get_template_directory_uri()?>/assets/img/icons/cart.svg"> <img
 			src="<?=get_template_directory_uri()?>/assets/img/icons/check.svg"
 			class="shoppingcart_check" style="display: none">
-		</a> <a href="#" class="card__cartbtn"> <img
-			src="<?=get_template_directory_uri()?>/assets/img/icons/heart_blue.svg"
-			alt="btn" />
 		</a>
+        <a href="#" class="card__cartbtn add_to__favorite" data-product-id="<?=$product->get_id()?>">
+            <img src="<?=get_template_directory_uri()?>/assets/img/icons/heart_blue.svg" alt="btn" />
+        </a>
 	</div>
 </div>

@@ -11,6 +11,7 @@ $args = array(
 );
 $isSubCatalog = false;
 $currentTerm = null;
+
 if (isset ($_GET['child_category']) && !empty($_GET['child_category'])) {
     $args = [
         'parent' => $_GET['child_category'],

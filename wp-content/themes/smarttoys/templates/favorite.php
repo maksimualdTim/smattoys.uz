@@ -6,7 +6,10 @@
  */
 get_header();
 
-$favorite_products = [];
+
+$cart_items = WC()->cart->get_cart();
+
+$favorite_products = WC()->session->get( 'favorites_ids' );
 $favoriteItems = favorite_id_array();
 if (!empty($favoriteItems))
     $favorite_products = wc_get_products([

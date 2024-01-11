@@ -28,10 +28,52 @@ function load_smarttoys_scripts()
         'currency' => pll__('сум'),
         'current_lang' => pll_current_language(),
         'url' => admin_url('admin-ajax.php'),
-        
-        'security' => wp_create_nonce('security')
+
+
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'ajax_add_to_fav' => wp_create_nonce('ajax_add_to_fav'),
+        'security' => wp_create_nonce('security'),
     ]);
 }
+
+
+// Initiate the WooCommerce Sessions manually for guest users.
+add_action('woocommerce_init', function () {
+    if (is_user_logged_in() || is_admin()) {
+        return;
+    }
+    if (isset(WC()->session)) {
+        if (!WC()->session->has_session()) {
+            WC()->session->set_customer_session_cookie(true);
+        }
+    }
+});
+
+
+add_action('wp_ajax_add_to_favorites', 'add_to_favorites_ajax');
+add_action('wp_ajax_nopriv_add_to_favorites', 'add_to_favorites_ajax');
+
+function add_to_favorites_ajax() {
+    // Check nonce
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_add_to_fav')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
+    }
+    
+    $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
+
+    // Perform actions to add product to favorites
+    // You can use WooCommerce functions like wc_add_to_favorites here
+
+    $favorites =  WC()->session->get( 'favorites_ids' );
+    if(empty($favorites)) {
+        $favorites = [$product_id];
+    } else if(!in_array($product_id, $favorites)) {
+        $favorites[] = $product_id;
+    }
+    WC()->session->set('favorites_ids', $favorites);
+    wp_send_json_success(['count' => count($favorites)]);
+}
+
 
 function smarttoys_customize_register($wp_customize )
 {

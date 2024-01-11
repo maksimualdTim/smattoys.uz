@@ -23,10 +23,10 @@
 define( 'DB_NAME', 'smarttoys' );
 
 /** Имя пользователя базы данных */
-define( 'DB_USER', 'myuser' );
+define( 'DB_USER', 'root' );
 
 /** Пароль к базе данных */
-define( 'DB_PASSWORD', 'mypass' );
+define( 'DB_PASSWORD', 'root' );
 
 /** Имя сервера базы данных */
 define( 'DB_HOST', 'localhost' );

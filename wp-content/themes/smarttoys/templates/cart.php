@@ -35,7 +35,21 @@ get_header();
         		?>
             		<div class="cart_item" data-key="<?=$cart_item['key']?>">
                 		<div class="cart_item__left">
-            				<div class="cart_img" style="background-image: url('<?=wp_get_attachment_url($product->get_image_id())?>');"></div>
+                            <div class="cart_item__mobile__container">
+                                <div class="cart_img" style="background-image: url('<?=wp_get_attachment_url($product->get_image_id())?>');"></div>
+                                <div class="cart_count">
+                                    <div class="number" data-step="1" data-min="0" data-max="1000000">
+                                        <input class="number-text" type="text" name="count" value="<?=$cart_item['quantity']?>">
+                                        <!--                            <span class="number-unit">шт</span>-->
+                                        <div class="number-controls">
+                                            <a href="#" class="number-plus">+</a>
+                                            <a href="#" class="number-minus">−</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="cart_price"><?=number_format($product->get_price(), 0, '', '.')?><span> <?=pll__('сум')?></span></div>
+                             </div>
+
                 			<div class="cart_info">
                 				<div class="product__name"><?=$product->get_name()?></div>
                 				<div class="product__instock">
@@ -43,6 +57,7 @@ get_header();
                 				</div>
                 			</div>
                 		</div>
+
                 		<div class="cart_item__right">
                 			<div class="cart_count">
                                 <div class="number" data-step="1" data-min="0" data-max="1000000">

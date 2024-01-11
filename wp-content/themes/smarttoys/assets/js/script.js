@@ -402,22 +402,42 @@ $(document).ready(function () {
         
     });
 
-    //add to shopping cart
-    $('.card__cartbtn').on('click', function (e) {
-        e.preventDefault()
-        $(this).find('img').first().fadeOut(300, function () {
-            $(this).next().fadeIn(200, function () {
-                setTimeout(() => {
-                    $(this).fadeOut(200, function () {
-                        $(this).prev().fadeIn(300)
-                    })
-                }, 1000)
-            })
-        })
-        
-        const productId = $(e.currentTarget).data('id');
-        addToCartRequest(productId)
-    })
+    // //add to shopping cart
+    // $('.card__cartbtn').on('click', function (e) {
+    //     e.preventDefault()
+    //     $(this).find('img').first().fadeOut(300, function () {
+    //         $(this).next().fadeIn(200, function () {
+    //             setTimeout(() => {
+    //                 $(this).fadeOut(200, function () {
+    //                     $(this).prev().fadeIn(300)
+    //                 })
+    //             }, 1000)
+    //         })
+    //     })
+    //
+    //     const productId = $(e.currentTarget).data('id');
+    //     addToCartRequest(productId)
+    // })
+    //
+    //
+    // //add to shopping cart
+    // $('.add_to__favorite').on('click', function (e) {
+    //     e.preventDefault()
+    //     $(this).find('img').first().fadeOut(300, function () {
+    //         $(this).next().fadeIn(200, function () {
+    //             setTimeout(() => {
+    //                 $(this).fadeOut(200, function () {
+    //                     $(this).prev().fadeIn(300)
+    //                 })
+    //             }, 1000)
+    //         })
+    //     })
+    //
+    //     const productId = $(e.currentTarget).data('id');
+    //     addToCartRequest(productId)
+    // })
+    //
+    //
 
     $('.shoppingcart-btn').click(function (e) {
         $('.shoppingcart-btn-wrapper').css('opacity', 0).css('visibility', 'hidden')
@@ -431,7 +451,37 @@ $(document).ready(function () {
         addToCartRequest(productId)
     })
 
-	function addToCartRequest(productId, count = 1) {
+
+        $('.add_to__favorite').on('click', function(e) {
+            e.preventDefault();
+
+            var productId = $(this).data('product-id');
+
+            // AJAX request to add the product to favorites
+            $.ajax({
+                type: 'POST',
+                dataType: 'json',
+                url: translations.ajax_url,
+                data: {
+                    'action': 'add_to_favorites',
+                    'product_id': productId,
+                    'security': translations.ajax_add_to_fav
+                },
+                success: function(response) {
+                    if (response.success) {
+						$('.header__nav-favorite').attr('data-count', response.data.count);
+                    } else {
+                        alert('Failed to add product to favorites.');
+                    }
+                },
+                error: function(error) {
+                    console.error('AJAX Error:', error);
+                }
+            });
+        });
+
+
+    function addToCartRequest(productId, count = 1) {
         $.ajax({
             type: 'POST',
             dataType: 'json',
