@@ -1,14 +1,17 @@
-<?php while ( have_posts() ) : ?>
-    <?php the_post();
-    global $product;
+<?php
+    get_header();
+    global $post;
+    $product = wc_get_product($post->ID);
     $term = get_the_terms( $product->ID, 'product_cat' )[0];
     $attachment_ids = $product->get_gallery_image_ids();
 
-    $favoriteItems = favorite_id_array();
+    $favoriteItems = WC()->session->get('favorites_ids');
+    if(empty($favoriteItems))
+        $favoriteItems = [];
     $imgUrl = wp_get_attachment_url($product->get_image_id());
     if (!$imgUrl) $imgUrl = wc_placeholder_img_src();
     ?>
-    <?php get_header();?>
+    <?php ?>
 
     <main class="main">
         <section class="product__detail-top">
@@ -169,6 +172,5 @@
             </div>
         </section>
     </main>
-<?php endwhile; // end of the loop. ?>
 
 <?php get_footer();?>

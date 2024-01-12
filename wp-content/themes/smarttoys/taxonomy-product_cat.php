@@ -29,6 +29,7 @@ $args = array(
                 if ($loop->have_posts()):
                     while ($loop->have_posts()) : $loop->the_post();
                         $product = wc_get_product(get_the_ID());
+                        $categories = get_the_terms( $product->id, 'product_cat' );
                         $imgUrl = wp_get_attachment_url($product->get_image_id());
                         if (!$imgUrl) $imgUrl = wc_placeholder_img_src();
                         ?>

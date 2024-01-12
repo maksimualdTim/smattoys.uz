@@ -13,7 +13,7 @@
 			<span style="font-size: 20px;"><?=number_format($product->get_price(), 0, '', ' ')?></span> <?=pll__('сум')?>
                                 </div>
 		<div class="card__description">
-			<span><?=mb_strimwidth($product->get_name(), 0, 46, '...');?></span>
+			<span><?=mb_strimwidth($product->get_name(), 0, 40, '...');?></span>
 		</div>
 		<div class="card__category">
                                  	<?php foreach ($categories as $n => $category):?>
@@ -34,8 +34,17 @@
 			src="<?=get_template_directory_uri()?>/assets/img/icons/check.svg"
 			class="shoppingcart_check" style="display: none">
 		</a>
-        <a href="#" class="card__cartbtn add_to__favorite" data-product-id="<?=$product->get_id()?>">
+            <?php
+            // Check if the product is in the favorites
+            $isFavorite = in_array($product->get_id(), WC()->session->get('favorites_ids') ?? []);
+
+            // Set the image source based on the condition
+            $addClass = $isFavorite ? 'in-favorite' : '' ;
+            ?>
+        <a href="#" class="card__cartbtn add_to__favorite <?=$addClass?>" data-id="<?=$product->get_id()?>">
+
             <img src="<?=get_template_directory_uri()?>/assets/img/icons/heart_blue.svg" alt="btn" />
+            <img src="<?=get_template_directory_uri()?>/assets/img/icons/heart_white.svg" alt="btn" />
         </a>
 	</div>
 </div>

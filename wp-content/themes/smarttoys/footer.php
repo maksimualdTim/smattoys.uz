@@ -1,9 +1,15 @@
 <?php wp_footer();?>
 
 <!--Footer start-->
-
-<footer class="footer">
-    <a name="footer" id="footer"></a>
+<?php
+$args = array(
+    'taxonomy' => 'product_cat', // указываем таксономию товаров
+    'hide_empty' => true, // показываем пустые категории,
+);
+$terms = get_terms( $args ); // получаем список категорий
+global $product;
+?>
+<footer class="footer" id="footer">
     <div class="container">
 		<div class="footer__top">
 		<div class="footer__columns">
@@ -46,28 +52,32 @@
 					<img style="width: 100px;margin-top: 26px;" src="<?=get_template_directory_uri()?>/assets/img/uzum.png" alt="uzum" />
 				</div>
 			</div>
-			<div class="footer__column">
-				<div class="footer__title"><?=pll__('Категории')?></div>
-				<ul class="footer__menu">
-					<li class="footer__menu-item"><a href="">Игрушки для детей до 3-х лет</a></li>
-					<li class="footer__menu-item"><a href="">Развивающие игрушки</a></li>
-					<li class="footer__menu-item"><a href="">Радиоуправляемые игрушки</a></li>
-					<li class="footer__menu-item"><a href="">Интерактивные игрушки</a></li>
-					<li class="footer__menu-item"><a href="">Настольные игры</a></li>
-					<li class="footer__menu-item"><a href="">Конструкторы</a></li>
-					<li class="footer__menu-item"><a href="">Машинки</a></li>
-					<li class="footer__menu-item"><a href="">Робототехника</a></li>
-					<li class="footer__menu-item"><a href="">Аксессуары</a></li>
-				</ul>
-			</div>
+
+            <div class="footer__column">
+                <div class="footer__title"><?=pll__('Категории')?></div>
+                <ul class="footer__menu">
+                    <?php
+                    if ( $terms && ! is_wp_error( $terms ) ) :
+                    foreach ( $terms as $term ) {
+                    $term_link = get_term_link( $term );
+                    ?>
+                    <li class="footer__menu-item"><a href="<?=$term_link?>"><span><?=$term->name?></span>
+                            <?php
+                            }
+                            endif;
+                            ?>
+                </ul>
+            </div>
+
+
 			<div class="footer__column">
 				<div class="footer__title"><?=pll__('Навигация')?></div>
 				<ul class="footer__menu">
 					<li class="footer__menu-item"><a href="">Товары со скидкой</a></li>
-					<li class="footer__menu-item"><a href="">Акции</a></li>
-					<li class="footer__menu-item"><a href="">О нас</a></li>
+					<li class="footer__menu-item"><a href="<?php if (is_home()) echo '#sales' ; else echo home_url().'#sales'?>"><?=pll__('Акции')?></a></li>
+					<li class="footer__menu-item"><a href="<?php if (is_home()) echo '#about' ; else echo home_url().'#about'?>">О нас</a></li>
 					<li class="footer__menu-item"><a href="">Новинки</a></li>
-					<li class="footer__menu-item"><a href="">Хиты продаж</a></li>
+					<li class="footer__menu-item"><a href="<?php if (is_home()) echo '#hits' ; else echo home_url().'#hits'?>">Хиты продаж</a></li>
 				</ul>
 			</div>
 		</div>
@@ -102,3 +112,7 @@
 <!--Footer end-->
 </body>
 </html>
+
+
+
+

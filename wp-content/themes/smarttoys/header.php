@@ -19,7 +19,9 @@ $args = array(
 );
 $terms = get_terms( $args ); // получаем список категорий
 global $product;
-$favoriteItems = favorite_id_array();
+$favoriteItems = WC()->session->get('favorites_ids');
+if(empty($favoriteItems))
+    $favoriteItems = [];
 ?>
 <style>
     .has-sub-list--desktop:after{
@@ -168,20 +170,23 @@ $favoriteItems = favorite_id_array();
                 </div>
                 <div class="header__nav-center">
                 	<ul class="header__nav-centermenu">
-                		<li class="header__nav-centeritem"><a href=""><?=pll__('Товары со скидкой')?></a></li>
-                		<li class="header__nav-centeritem"><a href=""><?=pll__('Акции')?></a></li>
+                		<li class="header__nav-centeritem"><a href="<?=get_page_link(79)?>"><?=pll__('Товары со скидкой')?></a></li>
+                		<li class="header__nav-centeritem"><a href="<?php if (is_home()) echo '#sales' ; else echo home_url().'#sales'?>"><?=pll__('Акции')?></a></li>
                 	</ul>
                 </div>
                 <div class="header__nav-right">
                 	<ul class="header__nav-menu">
                 		<li class="header__nav-item"><a href="">Новинки</a></li>
-                		<li class="header__nav-item"><a href="">Хиты продаж</a></li>
-                		<li class="header__nav-item"><a href="">О нас</a></li>
-                		<li class="header__nav-item"><a href="">Контакты</a></li>
+                		<li class="header__nav-item"><a href="<?php if (is_home()) echo '#hits' ; else echo home_url().'#hits'?>">Хиты продаж</a></li>
+                		<li class="header__nav-item"><a href="<?php if (is_home()) echo '#about' ; else echo home_url().'#about'?>">О нас</a></li>
+                		<li class="header__nav-item"><a href="#footer">Контакты</a></li>
                 		<li class="header__nav-item lang --active"><a href="">RU</a></li>
                 		<li class="header__nav-item lang"><a href="">UZ</a></li>
                 	</ul>
                 </div>
+
+
+
                 <div class="header__mobile-search">
                     <div class="header__nav-search-outer">
                         <?=get_search_form()?>

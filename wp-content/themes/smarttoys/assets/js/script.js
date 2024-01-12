@@ -1,96 +1,96 @@
-$(document).ready(function () {
-// fix header on scroll
+$(document).ready(function() {
+	// fix header on scroll
 
-    const navOffset = $('#nav').offset().top
+	const navOffset = $('#nav').offset().top
 
-    $(window).scroll(function () {
-		if(window.innerWidth > 1000) {
-	        const scrolled = $(this).scrollTop()
-	        if (scrolled > navOffset) {
-	            $('header').addClass('nav-fixed')
-	            if (window.innerWidth > 707)
-	                $('main').css('padding-top', '94px')
-	            else
-	                $('main').css('padding-top', '153px')
-	
-	        } else if (scrolled < navOffset) {
-	            $('header').removeClass('nav-fixed')
-	            $('main').css('padding-top', '0')
-	        }		
+	$(window).scroll(function() {
+		if (window.innerWidth > 1000) {
+			const scrolled = $(this).scrollTop()
+			if (scrolled > navOffset) {
+				$('header').addClass('nav-fixed')
+				if (window.innerWidth > 707)
+					$('main').css('padding-top', '94px')
+				else
+					$('main').css('padding-top', '153px')
+
+			} else if (scrolled < navOffset) {
+				$('header').removeClass('nav-fixed')
+				$('main').css('padding-top', '0')
+			}
 		}
-    })
+	})
 
 
-    //mobile menu
-    $('.menu__mobile-close').click(function () {
-        $('.header__mobile-menu').removeClass('header__mobile-menu--opened')
-        $('body').css('overflow', 'auto')
-    })
-    $('.header__nav-catalog').click(function (e) {
-        if ($(e.target).is('li')) {
-            window.open($(e.target).find('a').attr('href'), '_self')
-        }
-        if ($(e.target).is('a.desktop__menu-link')) {
-            window.open($(e.target).attr('href'), '_self')
-        }
-        e.stopPropagation()
-        e.preventDefault()
-        $('.shoppingcart__desktop-wrapper--opened').removeClass('shoppingcart__desktop-wrapper--opened')
-        if (window.innerWidth <= 1000) {
-            $('.header__mobile-menu').addClass('header__mobile-menu--opened')
-            $('body').css('overflow', 'hidden')
-        } else {
-            $('.header__desktop-menu').first().toggleClass('header__desktop-menu--opened')
-            $('.bars-catalog').toggleClass('bars-catalog--hidden')
-            $('.close-catalog').toggleClass('close-catalog--hidden')
-        }
-    })
-    $('.has-sub-list').click(function () {
-        $(this).toggleClass('has-sub-list--opened')
-        if ($(this).hasClass('has-sub-list--opened')) {
-            $(this).find('ul').css("max-height", $(this).find('ul').prop("scrollHeight"))
-        } else {
-            $(this).find('ul').css("max-height", 0)
-        }
-    })
-    $('.has-sub-list--desktop').hover((e) => {
+	//mobile menu
+	$('.menu__mobile-close').click(function() {
+		$('.header__mobile-menu').removeClass('header__mobile-menu--opened')
+		$('body').css('overflow', 'auto')
+	})
+	$('.header__nav-catalog').click(function(e) {
+		if ($(e.target).is('li')) {
+			window.open($(e.target).find('a').attr('href'), '_self')
+		}
+		if ($(e.target).is('a.desktop__menu-link')) {
+			window.open($(e.target).attr('href'), '_self')
+		}
+		e.stopPropagation()
+		e.preventDefault()
+		$('.shoppingcart__desktop-wrapper--opened').removeClass('shoppingcart__desktop-wrapper--opened')
+		if (window.innerWidth <= 1000) {
+			$('.header__mobile-menu').addClass('header__mobile-menu--opened')
+			$('body').css('overflow', 'hidden')
+		} else {
+			$('.header__desktop-menu').first().toggleClass('header__desktop-menu--opened')
+			$('.bars-catalog').toggleClass('bars-catalog--hidden')
+			$('.close-catalog').toggleClass('close-catalog--hidden')
+		}
+	})
+	$('.has-sub-list').click(function() {
+		$(this).toggleClass('has-sub-list--opened')
+		if ($(this).hasClass('has-sub-list--opened')) {
+			$(this).find('ul').css("max-height", $(this).find('ul').prop("scrollHeight"))
+		} else {
+			$(this).find('ul').css("max-height", 0)
+		}
+	})
+	$('.has-sub-list--desktop').hover((e) => {
 		$(e.currentTarget).find('.header__desktop-menu').addClass('header__desktop-menu--opened')
-		if(e.type === 'mouseleave') {
+		if (e.type === 'mouseleave') {
 			$(e.currentTarget).find('.header__desktop-menu').removeClass('header__desktop-menu--opened')
 		}
 	})
-    $('.shoppingcart__sum-btn').click(function (e) {
-        e.stopPropagation()
-        e.preventDefault()
-        const c = getCookie('shopping_cart') ? JSON.parse(getCookie('shopping_cart')) : [];
-        if (c && c.length !== 0) {
-            $('#popup1').toggleClass('overlay--opened')
-            $('body').toggleClass('scoll-off is-compensate-for-scrollbar');
-            if ($('header').hasClass('nav-fixed'))
-                $('#nav').toggleClass('is-compensate-for-scrollbar')
-        }
-    })
+	$('.shoppingcart__sum-btn').click(function(e) {
+		e.stopPropagation()
+		e.preventDefault()
+		const c = getCookie('shopping_cart') ? JSON.parse(getCookie('shopping_cart')) : [];
+		if (c && c.length !== 0) {
+			$('#popup1').toggleClass('overlay--opened')
+			$('body').toggleClass('scoll-off is-compensate-for-scrollbar');
+			if ($('header').hasClass('nav-fixed'))
+				$('#nav').toggleClass('is-compensate-for-scrollbar')
+		}
+	})
 
-    $('.overlay').click(function (e) {
-        if ($(e.target).hasClass('overlay--opened')) {
-            $('#popup1').removeClass('overlay--opened')
-            $('#popup-success').removeClass('overlay--opened')
-            $('body').toggleClass('scoll-off is-compensate-for-scrollbar');
-            if ($('header').hasClass('nav-fixed'))
-                $('#nav').toggleClass('is-compensate-for-scrollbar')
-        }
-    })
+	$('.overlay').click(function(e) {
+		if ($(e.target).hasClass('overlay--opened')) {
+			$('#popup1').removeClass('overlay--opened')
+			$('#popup-success').removeClass('overlay--opened')
+			$('body').toggleClass('scoll-off is-compensate-for-scrollbar');
+			if ($('header').hasClass('nav-fixed'))
+				$('#nav').toggleClass('is-compensate-for-scrollbar')
+		}
+	})
 
 	$('.has-sublist').hover((e) => {
 		$(e.currentTarget).find('.desktop__menu-list').fadeIn()
 	})
-//main slider
-    $('.main__slider-block').slick({
-        infinite: true,
-        slidesToShow: 1,
-        dots: true,
-        autoplay: true,
-        prevArrow: `<svg width="44" class="slick-prev main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+	//main slider
+	$('.main__slider-block').slick({
+		infinite: true,
+		slidesToShow: 1,
+		dots: true,
+		autoplay: true,
+		prevArrow: `<svg width="44" class="slick-prev main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_92_156)">
 <rect x="37" y="35" width="29" height="27" transform="rotate(-180 37 35)" fill="white"/>
 <path d="M44 22C44 17.6488 42.7097 13.3953 40.2923 9.77745C37.8749 6.15957 34.439 3.33977 30.419 1.67465C26.3991 0.00951995 21.9756 -0.426157 17.708 0.42272C13.4404 1.27159 9.52041 3.36689 6.44365 6.44365C3.3669 9.5204 1.2716 13.4404 0.422724 17.708C-0.426153 21.9756 0.00952302 26.3991 1.67465 30.419C3.33978 34.439 6.15957 37.8749 9.77745 40.2923C13.3953 42.7097 17.6488 44 22 44C27.8328 43.9937 33.4249 41.6738 37.5494 37.5494C41.6738 33.4249 43.9937 27.8328 44 22ZM12.0743 24.5923C11.3869 23.9047 11.0008 22.9723 11.0008 22C11.0008 21.0277 11.3869 20.0953 12.0743 19.4077L19.8532 11.6288L22.4455 14.2212L16.5 20.1667L33 20.1667L33 23.8333L16.5 23.8333L22.4455 29.7788L19.8532 32.3712L12.0743 24.5923Z" fill="#4686D0"/>
@@ -101,7 +101,7 @@ $(document).ready(function () {
 </clipPath>
 </defs>
 </svg>`,
-        nextArrow: `<svg width="44" class="slick-next main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+		nextArrow: `<svg width="44" class="slick-next main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_92_152)">
 <rect x="7" y="9" width="29" height="27" fill="white"/>
 <path d="M0 22C0 26.3512 1.29028 30.6047 3.70767 34.2225C6.12506 37.8404 9.56099 40.6602 13.581 42.3254C17.6009 43.9905 22.0244 44.4262 26.292 43.5773C30.5596 42.7284 34.4796 40.6331 37.5564 37.5564C40.6331 34.4796 42.7284 30.5596 43.5773 26.292C44.4262 22.0244 43.9905 17.6009 42.3254 13.581C40.6602 9.56099 37.8404 6.12506 34.2225 3.70767C30.6047 1.29028 26.3512 0 22 0C16.1672 0.00630865 10.5751 2.32619 6.45062 6.45062C2.32619 10.5751 0.00630865 16.1672 0 22ZM31.9257 19.4077C32.6131 20.0953 32.9992 21.0277 32.9992 22C32.9992 22.9723 32.6131 23.9047 31.9257 24.5923L24.1468 32.3712L21.5545 29.7788L27.5 23.8333H11V20.1667H27.5L21.5545 14.2212L24.1468 11.6288L31.9257 19.4077Z" fill="#4686D0"/>
@@ -112,16 +112,16 @@ $(document).ready(function () {
 </clipPath>
 </defs>
 </svg>`
-    })
+	})
 
-//  hits slider
-    $('.hist__slider').slick({
-        infinite: true,
-        dots: false,
-        autoplay: true,
-        slidesToShow: 5,
-        slidesToScroll: 1,
-        prevArrow: `<svg width="44" class="slick-prev main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+	//  hits slider
+	$('.hist__slider').slick({
+		infinite: true,
+		dots: false,
+		autoplay: true,
+		slidesToShow: 5,
+		slidesToScroll: 1,
+		prevArrow: `<svg width="44" class="slick-prev main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_92_156)">
 <rect x="37" y="35" width="29" height="27" transform="rotate(-180 37 35)" fill="white"/>
 <path d="M44 22C44 17.6488 42.7097 13.3953 40.2923 9.77745C37.8749 6.15957 34.439 3.33977 30.419 1.67465C26.3991 0.00951995 21.9756 -0.426157 17.708 0.42272C13.4404 1.27159 9.52041 3.36689 6.44365 6.44365C3.3669 9.5204 1.2716 13.4404 0.422724 17.708C-0.426153 21.9756 0.00952302 26.3991 1.67465 30.419C3.33978 34.439 6.15957 37.8749 9.77745 40.2923C13.3953 42.7097 17.6488 44 22 44C27.8328 43.9937 33.4249 41.6738 37.5494 37.5494C41.6738 33.4249 43.9937 27.8328 44 22ZM12.0743 24.5923C11.3869 23.9047 11.0008 22.9723 11.0008 22C11.0008 21.0277 11.3869 20.0953 12.0743 19.4077L19.8532 11.6288L22.4455 14.2212L16.5 20.1667L33 20.1667L33 23.8333L16.5 23.8333L22.4455 29.7788L19.8532 32.3712L12.0743 24.5923Z" fill="#4686D0"/>
@@ -132,7 +132,7 @@ $(document).ready(function () {
 </clipPath>
 </defs>
 </svg>`,
-        nextArrow: `<svg width="44" class="slick-next main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+		nextArrow: `<svg width="44" class="slick-next main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_92_152)">
 <rect x="7" y="9" width="29" height="27" fill="white"/>
 <path d="M0 22C0 26.3512 1.29028 30.6047 3.70767 34.2225C6.12506 37.8404 9.56099 40.6602 13.581 42.3254C17.6009 43.9905 22.0244 44.4262 26.292 43.5773C30.5596 42.7284 34.4796 40.6331 37.5564 37.5564C40.6331 34.4796 42.7284 30.5596 43.5773 26.292C44.4262 22.0244 43.9905 17.6009 42.3254 13.581C40.6602 9.56099 37.8404 6.12506 34.2225 3.70767C30.6047 1.29028 26.3512 0 22 0C16.1672 0.00630865 10.5751 2.32619 6.45062 6.45062C2.32619 10.5751 0.00630865 16.1672 0 22ZM31.9257 19.4077C32.6131 20.0953 32.9992 21.0277 32.9992 22C32.9992 22.9723 32.6131 23.9047 31.9257 24.5923L24.1468 32.3712L21.5545 29.7788L27.5 23.8333H11V20.1667H27.5L21.5545 14.2212L24.1468 11.6288L31.9257 19.4077Z" fill="#4686D0"/>
@@ -143,57 +143,57 @@ $(document).ready(function () {
 </clipPath>
 </defs>
 </svg>`,
-        responsive: [
-            {
-                breakpoint: 1230,
-                settings: {
-                    slidesToShow: 4,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    autoplay: true,
-                    dots: false
-                }
-            },
-            {
-                breakpoint: 1000,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    autoplay: true,
-                    dots: false
-                }
-            },
-            {
-                breakpoint: 676,
-                settings: {
-                    slidesToShow: 2,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    autoplay: true,
-                    dots: false
-                }
-            },
-            // {
-            //     breakpoint: 410,
-            //     settings: {
-            //         slidesToShow: 1,
-            //         slidesToScroll: 1,
-            //         infinite: true,
-            //         autoplay: true,
-            //         dots: false
-            //     }
-            // },
-        ]
-    })
-//  offers slider
-    $('.offers__slider').slick({
-        infinite: true,
-        dots: false,
-        autoplay: true,
-        slidesToShow: 5,
-        slidesToScroll: 1,
-        prevArrow: `<svg width="44" class="slick-prev main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+		responsive: [
+			{
+				breakpoint: 1230,
+				settings: {
+					slidesToShow: 4,
+					slidesToScroll: 1,
+					infinite: true,
+					autoplay: true,
+					dots: false
+				}
+			},
+			{
+				breakpoint: 1000,
+				settings: {
+					slidesToShow: 3,
+					slidesToScroll: 1,
+					infinite: true,
+					autoplay: true,
+					dots: false
+				}
+			},
+			{
+				breakpoint: 676,
+				settings: {
+					slidesToShow: 2,
+					slidesToScroll: 1,
+					infinite: true,
+					autoplay: true,
+					dots: false
+				}
+			},
+			// {
+			//     breakpoint: 410,
+			//     settings: {
+			//         slidesToShow: 1,
+			//         slidesToScroll: 1,
+			//         infinite: true,
+			//         autoplay: true,
+			//         dots: false
+			//     }
+			// },
+		]
+	})
+	//  offers slider
+	$('.offers__slider').slick({
+		infinite: true,
+		dots: false,
+		autoplay: true,
+		slidesToShow: 5,
+		slidesToScroll: 1,
+		prevArrow: `<svg width="44" class="slick-prev main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_92_156)">
 <rect x="37" y="35" width="29" height="27" transform="rotate(-180 37 35)" fill="white"/>
 <path d="M44 22C44 17.6488 42.7097 13.3953 40.2923 9.77745C37.8749 6.15957 34.439 3.33977 30.419 1.67465C26.3991 0.00951995 21.9756 -0.426157 17.708 0.42272C13.4404 1.27159 9.52041 3.36689 6.44365 6.44365C3.3669 9.5204 1.2716 13.4404 0.422724 17.708C-0.426153 21.9756 0.00952302 26.3991 1.67465 30.419C3.33978 34.439 6.15957 37.8749 9.77745 40.2923C13.3953 42.7097 17.6488 44 22 44C27.8328 43.9937 33.4249 41.6738 37.5494 37.5494C41.6738 33.4249 43.9937 27.8328 44 22ZM12.0743 24.5923C11.3869 23.9047 11.0008 22.9723 11.0008 22C11.0008 21.0277 11.3869 20.0953 12.0743 19.4077L19.8532 11.6288L22.4455 14.2212L16.5 20.1667L33 20.1667L33 23.8333L16.5 23.8333L22.4455 29.7788L19.8532 32.3712L12.0743 24.5923Z" fill="#4686D0"/>
@@ -204,7 +204,7 @@ $(document).ready(function () {
 </clipPath>
 </defs>
 </svg>`,
-        nextArrow: `<svg width="44" class="slick-next main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+		nextArrow: `<svg width="44" class="slick-next main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_92_152)">
 <rect x="7" y="9" width="29" height="27" fill="white"/>
 <path d="M0 22C0 26.3512 1.29028 30.6047 3.70767 34.2225C6.12506 37.8404 9.56099 40.6602 13.581 42.3254C17.6009 43.9905 22.0244 44.4262 26.292 43.5773C30.5596 42.7284 34.4796 40.6331 37.5564 37.5564C40.6331 34.4796 42.7284 30.5596 43.5773 26.292C44.4262 22.0244 43.9905 17.6009 42.3254 13.581C40.6602 9.56099 37.8404 6.12506 34.2225 3.70767C30.6047 1.29028 26.3512 0 22 0C16.1672 0.00630865 10.5751 2.32619 6.45062 6.45062C2.32619 10.5751 0.00630865 16.1672 0 22ZM31.9257 19.4077C32.6131 20.0953 32.9992 21.0277 32.9992 22C32.9992 22.9723 32.6131 23.9047 31.9257 24.5923L24.1468 32.3712L21.5545 29.7788L27.5 23.8333H11V20.1667H27.5L21.5545 14.2212L24.1468 11.6288L31.9257 19.4077Z" fill="#4686D0"/>
@@ -215,60 +215,60 @@ $(document).ready(function () {
 </clipPath>
 </defs>
 </svg>`,
-        responsive: [
-            {
-                breakpoint: 1230,
-                settings: {
-                    slidesToShow: 4,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    autoplay: true,
-                    dots: false
-                }
-            },
-            {
-                breakpoint: 1000,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    autoplay: true,
-                    dots: false
-                }
-            },
-            {
-                breakpoint: 676,
-                settings: {
-                    slidesToShow: 2,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    autoplay: true,
-                    dots: false
-                }
-            },
-            // {
-            //     breakpoint: 410,
-            //     settings: {
-            //         slidesToShow: 1,
-            //         slidesToScroll: 1,
-            //         infinite: true,
-            //         autoplay: true,
-            //         dots: false
-            //     }
-            // },
-        ]
-    })
+		responsive: [
+			{
+				breakpoint: 1230,
+				settings: {
+					slidesToShow: 4,
+					slidesToScroll: 1,
+					infinite: true,
+					autoplay: true,
+					dots: false
+				}
+			},
+			{
+				breakpoint: 1000,
+				settings: {
+					slidesToShow: 3,
+					slidesToScroll: 1,
+					infinite: true,
+					autoplay: true,
+					dots: false
+				}
+			},
+			{
+				breakpoint: 676,
+				settings: {
+					slidesToShow: 2,
+					slidesToScroll: 1,
+					infinite: true,
+					autoplay: true,
+					dots: false
+				}
+			},
+			// {
+			//     breakpoint: 410,
+			//     settings: {
+			//         slidesToShow: 1,
+			//         slidesToScroll: 1,
+			//         infinite: true,
+			//         autoplay: true,
+			//         dots: false
+			//     }
+			// },
+		]
+	})
 
-    //product slider
+	//product slider
 
-    $('.product__slider').slick({
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        arrows: true,
-        fade: true,
-        autoplay: true,
-        asNavFor: '.product__slider-nav',
-        prevArrow: `<svg width="44" class="slick-prev main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+	$('.product__slider').slick({
+		slidesToShow: 1,
+		slidesToScroll: 1,
+		arrows: true,
+		fade: true,
+		autoplay: true,
+		asNavFor: '.product__slider-nav',
+		prevArrow: `<svg width="44" class="slick-prev main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_92_156)">
 <rect x="37" y="35" width="29" height="27" transform="rotate(-180 37 35)" fill="white"/>
 <path d="M44 22C44 17.6488 42.7097 13.3953 40.2923 9.77745C37.8749 6.15957 34.439 3.33977 30.419 1.67465C26.3991 0.00951995 21.9756 -0.426157 17.708 0.42272C13.4404 1.27159 9.52041 3.36689 6.44365 6.44365C3.3669 9.5204 1.2716 13.4404 0.422724 17.708C-0.426153 21.9756 0.00952302 26.3991 1.67465 30.419C3.33978 34.439 6.15957 37.8749 9.77745 40.2923C13.3953 42.7097 17.6488 44 22 44C27.8328 43.9937 33.4249 41.6738 37.5494 37.5494C41.6738 33.4249 43.9937 27.8328 44 22ZM12.0743 24.5923C11.3869 23.9047 11.0008 22.9723 11.0008 22C11.0008 21.0277 11.3869 20.0953 12.0743 19.4077L19.8532 11.6288L22.4455 14.2212L16.5 20.1667L33 20.1667L33 23.8333L16.5 23.8333L22.4455 29.7788L19.8532 32.3712L12.0743 24.5923Z" fill="#4686D0"/>
@@ -279,7 +279,7 @@ $(document).ready(function () {
 </clipPath>
 </defs>
 </svg>`,
-        nextArrow: `<svg width="44" class="slick-next main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+		nextArrow: `<svg width="44" class="slick-next main-slider-arrow" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_92_152)">
 <rect x="7" y="9" width="29" height="27" fill="white"/>
 <path d="M0 22C0 26.3512 1.29028 30.6047 3.70767 34.2225C6.12506 37.8404 9.56099 40.6602 13.581 42.3254C17.6009 43.9905 22.0244 44.4262 26.292 43.5773C30.5596 42.7284 34.4796 40.6331 37.5564 37.5564C40.6331 34.4796 42.7284 30.5596 43.5773 26.292C44.4262 22.0244 43.9905 17.6009 42.3254 13.581C40.6602 9.56099 37.8404 6.12506 34.2225 3.70767C30.6047 1.29028 26.3512 0 22 0C16.1672 0.00630865 10.5751 2.32619 6.45062 6.45062C2.32619 10.5751 0.00630865 16.1672 0 22ZM31.9257 19.4077C32.6131 20.0953 32.9992 21.0277 32.9992 22C32.9992 22.9723 32.6131 23.9047 31.9257 24.5923L24.1468 32.3712L21.5545 29.7788L27.5 23.8333H11V20.1667H27.5L21.5545 14.2212L24.1468 11.6288L31.9257 19.4077Z" fill="#4686D0"/>
@@ -290,283 +290,311 @@ $(document).ready(function () {
 </clipPath>
 </defs>
 </svg>`,
-        responsive: [
-            {
-                breakpoint: 767,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    autoplay: true,
-                    dots: true,
-                    arrows: false
-                }
-            }
-        ]
-    })
-    $('.product__slider-nav').slick({
-        asNavFor: '.product__slider',
-        slidesToShow: 6,
-        slidesToScroll: 1,
-        dots: false,
-        autoplay: true,
-        centerMode: true,
-        focusOnSelect: true,
-        prevArrow: null,
-        nextArrow: null
-    })
+		responsive: [
+			{
+				breakpoint: 767,
+				settings: {
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					infinite: true,
+					autoplay: true,
+					dots: true,
+					arrows: false
+				}
+			}
+		]
+	})
+	$('.product__slider-nav').slick({
+		asNavFor: '.product__slider',
+		slidesToShow: 6,
+		slidesToScroll: 1,
+		dots: false,
+		autoplay: true,
+		centerMode: true,
+		focusOnSelect: true,
+		prevArrow: null,
+		nextArrow: null
+	})
 
-    //count boxes logic
-    $('body').on('click', '.number-minus, .number-plus', function (e) {
-        e.preventDefault()
-        var $row = $(this).closest('.number');
-        var $input = $row.find('.number-text');
-        var step = $row.data('step');
-        var val = parseFloat($input.val());
-        if ($(this).hasClass('number-minus')) {
-            val -= step;
-        } else {
-            val += step;
-        }
-        $input.val(val);
-        $input.change();
-        return false;
-    });
+	//count boxes logic
+	$('body').on('click', '.number-minus, .number-plus', function(e) {
+		e.preventDefault()
+		var $row = $(this).closest('.number');
+		var $input = $row.find('.number-text');
+		var step = $row.data('step');
+		var val = parseFloat($input.val());
+		if ($(this).hasClass('number-minus')) {
+			val -= step;
+		} else {
+			val += step;
+		}
+		$input.val(val);
+		$input.change();
+		return false;
+	});
 
-    $('body').on('change', '.number-text', function () {
-        var $input = $(this);
-        var $row = $input.closest('.number');
-        var step = $row.data('step');
-        var min = parseInt($row.data('min'));
-        var max = parseInt($row.data('max'));
-        var val = parseFloat($input.val());
-        if (isNaN(val)) {
-            val = step;
-        } else if (min && val < min) {
-            val = min;
-        } else if (max && val > max) {
-            val = max;
-        }
-        $input.val(val);
+	$('body').on('change', '.number-text', function() {
+		var $input = $(this);
+		var $row = $input.closest('.number');
+		var step = $row.data('step');
+		var min = parseInt($row.data('min'));
+		var max = parseInt($row.data('max'));
+		var val = parseFloat($input.val());
+		if (isNaN(val)) {
+			val = step;
+		} else if (min && val < min) {
+			val = min;
+		} else if (max && val > max) {
+			val = max;
+		}
+		$input.val(val);
+		const key = $(this).parent().parent().parent().parent().data('key')
 
-        if (val === min) {
-			const key = $(this).parent().parent().parent().parent().data('key')
-            deleteFromCartRequest(key);
-            $(this).parent().parent().parent().parent().fadeOut();
-        } else {
-            setToCardRequest()
-        }
-    });
+		if (val === min) {
+			deleteFromCartRequest(key);
+			$(this).parent().parent().parent().parent().fadeOut();
+		} else {
+			setToCardRequest(val, key)
+		}
+	});
 	// TODO develop this functions
-	function setToCardRequest() {}
+	function setToCardRequest(count, key) {
+		$.ajax({
+			type: 'POST',
+			dataType: 'json',
+			url: translations.url,
+			data: {
+				action: 'set_product_amount',
+				cart_item_key: key,
+				count: count,
+				security: translations.security,
+			},
+			success: function(response) {
+				if (response.success) {
+					$('.header__nav-shoppingcart').attr('data-count', response.data.cart_count);
+					$('.cart_payments__total > span:first-child').text(response.data.total_count)
+				} else {
+					alert('Failed to add product to cart');
+				}
+			},
+		});
+	}
 	function deleteFromCartRequest(key) {
-        $.ajax({
-            type: 'POST',
-            dataType: 'json',
-            url: translations.url,
-            data: {
-                action: 'delete_from_cart',
-                cart_item_key: key,
-                security: translations.security,
-            },
-            success: function(response) {
-                if (response.success) {
-                    $('.header__nav-shoppingcart').attr('data-count', response.data.cart_count);
-                } else {
-                    alert('Failed to add product to cart');
-                }
-            },
-        });
+		$.ajax({
+			type: 'POST',
+			dataType: 'json',
+			url: translations.url,
+			data: {
+				action: 'delete_from_cart',
+				cart_item_key: key,
+				security: translations.security,
+			},
+			success: function(response) {
+				if (response.success) {
+					$('.header__nav-shoppingcart').attr('data-count', response.data.cart_count);
+					$('.cart_payments__total > span:first-child').text(response.data.total_count)
+				} else {
+					alert('Failed to add product to cart');
+				}
+			},
+		});
 	}
 
-    const scrollWidth = window.innerWidth - document.documentElement.clientWidth;
-    if (scrollWidth > 1) {
-        $('<style type="text/css">')
-            .html('.is-compensate-for-scrollbar { padding-right: ' + scrollWidth + 'px; }')
-            .appendTo('head');
-    }
-    function truncateString(s, w) {
-        return s.length > w ? s.slice(0, w).trim() + "..." : s;
-    }
-
-    //adding to favorite
-    $('.favorite-btn, .card__favorite').on('click', function () {
-        const post_id = $(this).parent().data('post_id');
-        if ($(this).hasClass('in-favorite')) {
-            $(this).removeClass('in-favorite')
-            $(`.card[data-post_id="${post_id}"] > .favorite-btn, .card[data-post_id="${post_id}"] > .card__favorite`).removeClass('in-favorite')
-        } else {
-            $(this).addClass('in-favorite')
-            $(`.card[data-post_id="${post_id}"] > .favorite-btn, .card[data-post_id="${post_id}"] > .card__favorite`).addClass('in-favorite')
-        }
-        
-    });
-
-    // //add to shopping cart
-    // $('.card__cartbtn').on('click', function (e) {
-    //     e.preventDefault()
-    //     $(this).find('img').first().fadeOut(300, function () {
-    //         $(this).next().fadeIn(200, function () {
-    //             setTimeout(() => {
-    //                 $(this).fadeOut(200, function () {
-    //                     $(this).prev().fadeIn(300)
-    //                 })
-    //             }, 1000)
-    //         })
-    //     })
-    //
-    //     const productId = $(e.currentTarget).data('id');
-    //     addToCartRequest(productId)
-    // })
-    //
-    //
-    // //add to shopping cart
-    // $('.add_to__favorite').on('click', function (e) {
-    //     e.preventDefault()
-    //     $(this).find('img').first().fadeOut(300, function () {
-    //         $(this).next().fadeIn(200, function () {
-    //             setTimeout(() => {
-    //                 $(this).fadeOut(200, function () {
-    //                     $(this).prev().fadeIn(300)
-    //                 })
-    //             }, 1000)
-    //         })
-    //     })
-    //
-    //     const productId = $(e.currentTarget).data('id');
-    //     addToCartRequest(productId)
-    // })
-    //
-    //
-
-    $('.shoppingcart-btn').click(function (e) {
-        $('.shoppingcart-btn-wrapper').css('opacity', 0).css('visibility', 'hidden')
-        $('.shoppingcart-btn > img').css('opacity', 1).css('visibility', 'visible')
-
-        setTimeout(() => {
-            $('.shoppingcart-btn-wrapper').css('opacity', 1).css('visibility', 'visible')
-            $('.shoppingcart-btn > img').css('opacity', 0).css('visibility', 'hidden')
-        }, 1500)
-        const productId = $(e.currentTarget).data('id');
-        addToCartRequest(productId)
-    })
-
-
-        $('.add_to__favorite').on('click', function(e) {
-            e.preventDefault();
-
-            var productId = $(this).data('product-id');
-
-            // AJAX request to add the product to favorites
-            $.ajax({
-                type: 'POST',
-                dataType: 'json',
-                url: translations.ajax_url,
-                data: {
-                    'action': 'add_to_favorites',
-                    'product_id': productId,
-                    'security': translations.ajax_add_to_fav
-                },
-                success: function(response) {
-                    if (response.success) {
-						$('.header__nav-favorite').attr('data-count', response.data.count);
-                    } else {
-                        alert('Failed to add product to favorites.');
-                    }
-                },
-                error: function(error) {
-                    console.error('AJAX Error:', error);
-                }
-            });
-        });
-
-
-    function addToCartRequest(productId, count = 1) {
-        $.ajax({
-            type: 'POST',
-            dataType: 'json',
-            url: translations.url,
-            data: {
-                action: 'add_to_cart',
-                product_id: parseInt(productId),
-                security: translations.security,
-                count: count
-            },
-            success: function(response) {
-                if (response.success) {
-                    $('.header__nav-shoppingcart').attr('data-count', response.data.cart_count);
-                } else {
-                    alert('Failed to add product to cart');
-                }
-            },
-        });
+	const scrollWidth = window.innerWidth - document.documentElement.clientWidth;
+	if (scrollWidth > 1) {
+		$('<style type="text/css">')
+			.html('.is-compensate-for-scrollbar { padding-right: ' + scrollWidth + 'px; }')
+			.appendTo('head');
+	}
+	function truncateString(s, w) {
+		return s.length > w ? s.slice(0, w).trim() + "..." : s;
 	}
 
-    //close menus on document click
-    $(document).click(() => {
-        $('.header__desktop-menu').removeClass('header__desktop-menu--opened')
-        $('.bars-catalog').removeClass('bars-catalog--hidden')
-        $('.close-catalog').addClass('close-catalog--hidden')
-        $('.shoppingcart__desktop-wrapper').removeClass('shoppingcart__desktop-wrapper--opened')
-    })
+	//adding to favorite
+	$('.favorite-btn, .card__favorite').on('click', function() {
+		const post_id = $(this).parent().data('post_id');
+		if ($(this).hasClass('in-favorite')) {
+			$(this).removeClass('in-favorite')
+			$(`.card[data-post_id="${post_id}"] > .favorite-btn, .card[data-post_id="${post_id}"] > .card__favorite`).removeClass('in-favorite')
+		} else {
+			$(this).addClass('in-favorite')
+			$(`.card[data-post_id="${post_id}"] > .favorite-btn, .card[data-post_id="${post_id}"] > .card__favorite`).addClass('in-favorite')
+		}
 
-    $('.shoppingcart__desktop').click((e) => {
-        if (!$(e.target).hasClass('number-plus') && !$(e.target).hasClass('number-minus') && !$(e.target).hasClass('number-text')) {
-            e.stopPropagation()
-        }
-    })
-    $('.shoppingcart__desktop-sum').click((e) => {
-        if (!$(e.target).hasClass('shoppingcart__sum-btn') && $(e.target).hasClass('shoppingcart__sum-result')) {
-            e.stopPropagation()
-        }
-    })
-    const search_input = $(".header__nav-input");
-    const search_results = $(".ajax-search");
+	});
 
-    search_input.keyup(function () {
-        let search_value = $(this).val();
+	// //add to shopping cart
+	$('.add_to__card').on('click', function(e) {
+		e.preventDefault()
+		$(this).find('img').first().fadeOut(300, function() {
+			$(this).next().fadeIn(200, function() {
+				setTimeout(() => {
+					$(this).fadeOut(200, function() {
+						$(this).prev().fadeIn(300)
+					})
+				}, 1000)
+			})
+		})
 
-        if (search_value.length > 2) { // кол-во символов
-            $.ajax({
-                url: "/wp-admin/admin-ajax.php",
-                type: "POST",
-                data: {
-                    "action": "ajax_search", // functions.php
-                    "term": search_value
-                },
-                success: function (results) {
-                    search_results.fadeIn(200).html(results);
-                }
-            });
-        } else {
-            search_results.fadeOut(200);
-        }
-    });
+		const productId = $(e.currentTarget).data('id');
+		addToCartRequest(productId)
+	})
+ function deleteFromFavoriteRequest(productId){
+	 $.ajax({
+		 type: 'POST',
+		 dataType: 'json',
+		 url: translations.ajax_url,
+		 data: {
+			 'action': 'remove_from_favorites',
+			 'product_id': productId,
+			 'security': translations.ajax_remove_from_fav
+		 },
+		 success: function (response) {
+			 if (response.success) {
+				 $('.header__nav-favorite').attr('data-count', response.data.count);
+				 // Additional code to update UI or handle success
+			 } else {
+				 alert('Failed to remove product from favorites.');
+			 }
+		 },
+		 error: function (error) {
+			 console.error('AJAX Error:', error);
+		 }
+	 });
+ }
+	// //add to shopping cart
+	$('.add_to__favorite').on('click', function(e) {
+		e.preventDefault()
+		const productId = $(e.currentTarget).data('id');
+		if($(this).hasClass('in-favorite')){
+			$(this).removeClass('in-favorite');
+			deleteFromFavoriteRequest(productId);
+		}else {
+			$(this).addClass('in-favorite');
+			addToFavoriteRequest(productId);
+		}
 
-    // Закрытие поиска при клике вне его
-    $(document).mouseup(function (e) {
-        if (
-            (search_input.has(e.target).length === 0) &&
-            (search_results.has(e.target).length === 0)
-        ) {
-            search_results.fadeOut(200);
-        };
-    });
+	})
 
-    $('.tel').inputmask("+\\9\\98-99-999-99-99")
+	$('.shoppingcart-btn').click(function(e) {
+		$('.shoppingcart-btn-wrapper').css('opacity', 0).css('visibility', 'hidden')
+		$('.shoppingcart-btn > img').css('opacity', 1).css('visibility', 'visible')
 
-    const anchors = document.querySelectorAll('a[href~="#about"], a[href~="#offers"], a[href~="#hits"], a[href~="#footer"]')
+		setTimeout(() => {
+			$('.shoppingcart-btn-wrapper').css('opacity', 1).css('visibility', 'visible')
+			$('.shoppingcart-btn > img').css('opacity', 0).css('visibility', 'hidden')
+		}, 1500)
+		const productId = $(e.currentTarget).data('id');
+		addToCartRequest(productId)
+	})
 
-    for (let anchor of anchors) {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault()
+	function addToFavoriteRequest(productId) {
+		$.ajax({
+			type: 'POST',
+			dataType: 'json',
+			url: translations.ajax_url,
+			data: {
+				'action': 'add_to_favorites',
+				'product_id': productId,
+				'security': translations.ajax_add_to_fav
+			},
+			success: function(response) {
+				if (response.success) {
+					$('.header__nav-favorite').attr('data-count', response.data.count);
+				} else {
+					alert('Failed to add product to favorites.');
+				}
+			},
+			error: function(error) {
+				console.error('AJAX Error:', error);
+			}
+		});
+	}
 
-            const blockID = anchor.getAttribute('href').substring(1)
 
-            document.getElementById(blockID).scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            })
-        })
-    }
+
+
+	function addToCartRequest(productId, count = 1) {
+		$.ajax({
+			type: 'POST',
+			dataType: 'json',
+			url: translations.url,
+			data: {
+				action: 'add_to_cart',
+				product_id: parseInt(productId),
+				security: translations.security,
+				count: count
+			},
+			success: function(response) {
+				if (response.success) {
+					$('.header__nav-shoppingcart').attr('data-count', response.data.cart_count);
+				} else {
+					alert('Failed to add product to cart');
+				}
+			},
+		});
+	}
+
+	//close menus on document click
+	$(document).click(() => {
+		$('.header__desktop-menu').removeClass('header__desktop-menu--opened')
+		$('.bars-catalog').removeClass('bars-catalog--hidden')
+		$('.close-catalog').addClass('close-catalog--hidden')
+		$('.shoppingcart__desktop-wrapper').removeClass('shoppingcart__desktop-wrapper--opened')
+	})
+
+	$('.shoppingcart__desktop').click((e) => {
+		if (!$(e.target).hasClass('number-plus') && !$(e.target).hasClass('number-minus') && !$(e.target).hasClass('number-text')) {
+			e.stopPropagation()
+		}
+	})
+	$('.shoppingcart__desktop-sum').click((e) => {
+		if (!$(e.target).hasClass('shoppingcart__sum-btn') && $(e.target).hasClass('shoppingcart__sum-result')) {
+			e.stopPropagation()
+		}
+	})
+	const search_input = $(".header__nav-input");
+	const search_results = $(".ajax-search");
+
+	search_input.keyup(function() {
+		let search_value = $(this).val();
+
+		if (search_value.length > 2) { // кол-во символов
+			$.ajax({
+				url: "/wp-admin/admin-ajax.php",
+				type: "POST",
+				data: {
+					"action": "ajax_search", // functions.php
+					"term": search_value
+				},
+				success: function(results) {
+					search_results.fadeIn(200).html(results);
+				}
+			});
+		} else {
+			search_results.fadeOut(200);
+		}
+	});
+
+	// Закрытие поиска при клике вне его
+	$(document).mouseup(function(e) {
+		if (
+			(search_input.has(e.target).length === 0) &&
+			(search_results.has(e.target).length === 0)
+		) {
+			search_results.fadeOut(200);
+		};
+	});
+
+	$('.tel').inputmask("+\\9\\98-99-999-99-99")
+
+	$("a[href^='#']").on("click", function () {
+	    let href = $(this).attr("href");
+	
+	    $("html, body").animate({
+	        scrollTop: $(href).offset().top
+	    });
+	
+	    return false;
+	});
 })

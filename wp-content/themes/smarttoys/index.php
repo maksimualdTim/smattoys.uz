@@ -106,8 +106,7 @@ $slides = get_posts([
         </section>
         <!--  Categories end -->
         <!--  Hits start  -->
-        <section class="hits">
-            <a name="hits" id="hits"></a>
+        <section class="hits" id="hits">
             <h3 class="title hits__title"><?= pll__('Хиты продаж')?></h3>
             <div class="hist__slider">
                 <?php
@@ -154,7 +153,7 @@ $slides = get_posts([
         </section>
         <!--  Offers end -->
         <!--  Sales start -->
-		<section class="sales">
+		<section class="sales" id="sales">
 			<h3 class="title sales__title"><span style="color: #A8A8A8; margin: 10px;">%</span><?=pll__('Акции')?></h3>
 			<div class="sales-wrapper">
     			<?php foreach ($sales as $sale):?>
@@ -191,8 +190,7 @@ $slides = get_posts([
         <!--  Clients end -->
 
         <!--  About start -->
-        <section class="about">
-            <a name="about" id="about"></a>
+        <section class="about" id="about">
             <?php
             $about_result = get_posts([
                 'post_status' => 'publish',

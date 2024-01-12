@@ -32,6 +32,7 @@ function load_smarttoys_scripts()
 
         'ajax_url' => admin_url('admin-ajax.php'),
         'ajax_add_to_fav' => wp_create_nonce('ajax_add_to_fav'),
+        'ajax_remove_from_fav' => wp_create_nonce('ajax_remove_from_fav'),
         'security' => wp_create_nonce('security'),
     ]);
 }
@@ -50,29 +51,6 @@ add_action('woocommerce_init', function () {
 });
 
 
-add_action('wp_ajax_add_to_favorites', 'add_to_favorites_ajax');
-add_action('wp_ajax_nopriv_add_to_favorites', 'add_to_favorites_ajax');
-
-function add_to_favorites_ajax() {
-    // Check nonce
-    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_add_to_fav')) {
-        wp_send_json_error(['error' => 'Nonce verification failed']);
-    }
-    
-    $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
-
-    // Perform actions to add product to favorites
-    // You can use WooCommerce functions like wc_add_to_favorites here
-
-    $favorites =  WC()->session->get( 'favorites_ids' );
-    if(empty($favorites)) {
-        $favorites = [$product_id];
-    } else if(!in_array($product_id, $favorites)) {
-        $favorites[] = $product_id;
-    }
-    WC()->session->set('favorites_ids', $favorites);
-    wp_send_json_success(['count' => count($favorites)]);
-}
 
 
 function smarttoys_customize_register($wp_customize )
@@ -324,17 +302,6 @@ function munulli_navigation_template( $template, $class )
  ';
 }
 
-//favorite posts array
-function favorite_id_array() {
-    if (!empty( $_COOKIE['favorite_post_ids'])) {
-        return array_map(function ($e) {return intval($e);}, explode(',', $_COOKIE['favorite_post_ids']));
-    }
-    else {
-        return [];
-    }
-}
-
-
 // ajax поиск по сайту
 add_action("wp_ajax_nopriv_ajax_search", "ajax_search");
 add_action("wp_ajax_ajax_search", "ajax_search");
@@ -417,15 +384,31 @@ function add_to_cart() {
 }
 
 // add to favorite api
-add_action('wp_ajax_ajax_add_to_favorite', 'add_to_favorite');
-add_action( 'wp_ajax_nopriv_add_to_favorite', 'add_to_favorite' );
+add_action('wp_ajax_add_to_favorites', 'add_to_favorites_ajax');
+add_action('wp_ajax_nopriv_add_to_favorites', 'add_to_favorites_ajax');
 
-function add_to_favorite() {
-    if ( !isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'security') ) {
-        die('Permission check failed');
+function add_to_favorites_ajax() {
+    // Check nonce
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_add_to_fav')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
     }
     
+    $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
+    
+    // Perform actions to add product to favorites
+    // You can use WooCommerce functions like wc_add_to_favorites here
+    
+    $favorites =  WC()->session->get( 'favorites_ids' );
+    if(empty($favorites)) {
+        $favorites = [$product_id];
+    } else if(!in_array($product_id, $favorites)) {
+        $favorites[] = $product_id;
+    }
+    WC()->session->set('favorites_ids', $favorites);
+    wp_send_json_success(['count' => count($favorites)]);
 }
+
+
 
 // delete from cart api
 add_action('wp_ajax_ajax_delete_from_cart', 'delete_from_cart');
@@ -437,19 +420,53 @@ function delete_from_cart() {
     }
     
     WC()->cart->remove_cart_item($_POST['cart_item_key']);
-    wp_send_json_success(['cart_count' => WC()->cart->get_cart_contents_count()]);
+    wp_send_json_success(['cart_count' => WC()->cart->get_cart_contents_count(), 'total_count' => WC()->cart->get_cart_contents_total()]);
 }
 
 // delete from favorite api
-add_action('wp_ajax_ajax_delete_from_favorite', 'delete_from_favorite');
-add_action( 'wp_ajax_nopriv_delete_from_favorite', 'delete_from_favorite' );
 
-function delete_from_favorite() {
-    if ( !isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'security') ) {
-        die('Permission check failed');
+add_action('wp_ajax_remove_from_favorites', 'remove_from_favorites_ajax');
+add_action('wp_ajax_nopriv_remove_from_favorites', 'remove_from_favorites_ajax');
+
+function remove_from_favorites_ajax() {
+    // Check nonce
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_remove_from_fav')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
     }
-    
-    
+
+    $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
+
+    // Perform actions to remove product from favorites
+    // You can use WooCommerce functions like wc_remove_from_favorites here
+
+    $favorites = WC()->session->get('favorites_ids');
+
+    if (($key = array_search($product_id, $favorites)) !== false) {
+        unset($favorites[$key]);
+    }
+
+    WC()->session->set('favorites_ids', $favorites);
+    wp_send_json_success(['count' => count($favorites)]);
+}
+
+// set product amount
+
+add_action('wp_ajax_set_product_amount', 'set_product_amount');
+add_action('wp_ajax_nopriv_set_product_amount', 'set_product_amount');
+
+function set_product_amount() {
+    // Check nonce
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'security')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
+    }
+
+    $key = $_POST['cart_item_key'];
+    $count = (int)$_POST['count'];
+
+    WC()->cart->set_quantity( $key, $count );
+
+
+    wp_send_json_success(['cart_count' => WC()->cart->get_cart_contents_count(), 'total_count' => WC()->cart->get_cart_contents_total()]);
 }
 
 pll_register_string('popular_category', 'Популярные категории');

@@ -79,7 +79,7 @@ get_header();
         			Общая сумма заказа
         		</div>
         		<div class="cart_payments__total">
-        			<?=$total?> <span>сум</span>
+        			<span><?=$total?></span> <span>сум</span>
         		</div>
         		<div class="cart_payments__text">
         			Способы оплаты:

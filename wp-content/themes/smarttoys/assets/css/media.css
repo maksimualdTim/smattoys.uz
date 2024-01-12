@@ -635,6 +635,7 @@
 
     .clients__row > img {
         border-radius: 20px;
+        padding: 12px 15px;
     }
     .alignleft,
     .alignright {
@@ -747,6 +748,7 @@
 @media (max-width: 410px) {
     .clients__row > img {
         border-radius: 15px;
+        padding: 5px 8px;
     }
     /*.number {*/
     /*    display: flex;*/
